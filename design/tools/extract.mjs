@@ -22,7 +22,11 @@ const argv = process.argv.slice(2);
 const opt = (name, dflt) => { const i = argv.indexOf(name); return i >= 0 && argv[i + 1] ? argv[i + 1] : dflt; };
 const MOCKUPS = path.resolve(opt('--mockups', 'design/mockups'));
 const OUT = path.resolve(opt('--out', 'design'));
-const PAGE_ORDER = ['B-Dashboard', 'B-Applications', 'B-Detail', 'B-Form'];
+const PAGE_ORDER = ['B-Dashboard', 'B-Applications', 'B-Detail', 'B-Form', 'B-Login', 'B-Register'];
+// The ONE responsive breakpoint the mockups may use, and the only selectors it may touch (decided by the maintainer, kit v1.3):
+// the login and register pages are drawn for 1440px and for a phone; every other page is drawn at 1440px only.
+const MOBILE_QUERY = '(max-width: 599px)';
+const MOBILE_SELECTOR = /^\.auth-[a-z0-9-]+$/;
 
 const reportLines = [];
 const say = (s = '') => reportLines.push(s);
@@ -124,6 +128,7 @@ function resolveVars(str, depth = 0) {
 const ruleMap = new Map();          // selector -> { selector, variants: Map(sig -> {decls, pages}) }
 const kfMap = new Map();            // keyframes name -> Map(sig -> {frames, pages})
 const reducedMap = new Map();       // declaration signature -> { decls, selectors: [], pages:Set }
+const mobileMap = new Map();        // selector -> variants, for the one allowed @media (max-width: 599px) block
 const notes = [];                   // human readable resolution notes
 
 // Page-specific facts that must be preserved when pages are merged (see RESOLUTIONS).
@@ -178,6 +183,17 @@ for (const page of pages) {
         const e = reducedMap.get(s);
         for (const sel of splitTop(collapse(r.selector), ',')) if (!e.selectors.includes(sel)) e.selectors.push(sel);
         e.pages.add(page.name);
+      }
+      continue;
+    }
+    if (node.type === 'atrule' && node.name === 'media' && collapse(node.params).replace(/:\s*/, ': ') === MOBILE_QUERY) {
+      for (const r of node.nodes) {
+        if (r.type === 'comment') continue;
+        if (r.type !== 'rule') { fail(`unsupported node inside @media ${MOBILE_QUERY} in ${page.name}: ${r.type}`); continue; }
+        for (const sel of splitTop(collapse(r.selector), ',')) {
+          if (!MOBILE_SELECTOR.test(sel)) fail(`@media ${MOBILE_QUERY} in ${page.name} may only style .auth-* classes, found "${sel}"`);
+        }
+        addRule(page, r, mobileMap);
       }
       continue;
     }
@@ -244,6 +260,18 @@ for (const entry of ruleMap.values()) {
   }
   merged.push({ selector: entry.selector, decls: res.apply(variants[0].decls), pages: pagesAll });
   notes.push(`${entry.selector}: ${res.note}  [${variants.map((v) => v.pages.join('+') + ': ' + (valuesOf([v], res.allowed.prop)[0])).join(' | ')}]`);
+}
+
+const mobileMerged = [];            // { selector, decls, pages }
+for (const entry of mobileMap.values()) {
+  const variants = [...entry.variants.values()];
+  if (variants.length > 1) {
+    fail(`${entry.selector} (inside @media ${MOBILE_QUERY}) is defined differently on ${variants.flatMap((v) => v.pages).join(', ')}:`);
+    for (const v of variants) say(`    ${v.pages.join(', ')}: { ${emitDecls(v.decls)} }`);
+    continue;
+  }
+  if (!ruleMap.has(entry.selector)) fail(`${entry.selector} is overridden inside @media ${MOBILE_QUERY} but has no desktop rule`);
+  mobileMerged.push({ selector: entry.selector, decls: variants[0].decls, pages: variants[0].pages });
 }
 
 const keyframes = [];               // { name, frames, pages }
@@ -315,7 +343,7 @@ for (const page of pages) {
   for (const c of page.script.match(COLOR_RE) || []) used.colors.add(normColor(c));
   for (const [prop, value] of splitDecls(page.wrapper.map(([p, v]) => `${p}:${v}`).join(';'))) collect(prop, value);
 }
-for (const r of merged) for (const d of r.decls) collect(d.prop, d.value);
+for (const r of merged.concat(mobileMerged)) for (const d of r.decls) collect(d.prop, d.value);
 for (const [, v] of TOKENS) for (const c of resolveVars(v).match(COLOR_RE) || []) used.colors.add(normColor(c));
 
 // ------------------------------------------------------------------ animation / transition parsing (for motion-table.md and the coverage check)
@@ -368,6 +396,13 @@ out.push(`.ed { ${pages[0].wrapper.map(([p, v]) => `${p}: ${v};`).join(' ')} }`)
 out.push('');
 out.push('/* Rules (first-appearance order; the comment says which mockup defines each rule) */');
 for (const r of merged) out.push(`${r.selector} { ${emitDecls(r.decls)} } /* ${pagesNote(r.pages)} */`);
+if (mobileMerged.length) {
+  out.push('');
+  out.push(`/* The one responsive breakpoint: only the login and register pages (.auth-* classes) have a phone layout. */`);
+  out.push(`@media ${MOBILE_QUERY} {`);
+  for (const r of mobileMerged) out.push(`  ${r.selector} { ${emitDecls(r.decls)} } /* ${pagesNote(r.pages)} */`);
+  out.push('}');
+}
 out.push('');
 out.push('/* Keyframes */');
 for (const k of keyframes) {
@@ -435,6 +470,7 @@ md.push('', '## Reduced motion', '', 'Every selector above has a matching rule i
 fs.writeFileSync(path.join(OUT, 'motion-table.md'), md.join('\n'));
 
 say('');
+say(`Mobile overrides (@media ${MOBILE_QUERY}): ${mobileMerged.length} (${mobileMerged.map((r) => r.selector).join(', ') || 'none'})`);
 say(`Rules merged: ${merged.length}   keyframes: ${keyframes.length}   reduced-motion groups: ${reducedMap.size}`);
 say('Resolved by design (RESOLUTIONS / KEYFRAME_SPLIT / auto-merge):');
 for (const n of notes) say(`  - ${n}`);

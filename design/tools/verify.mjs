@@ -16,6 +16,11 @@
  * answers API calls from fixtures (the real API is then never contacted, unmocked calls are violations). Both are optional.
  * A route that redirects (for example to /login) or never shows its "waitFor" selector is a config error (exit 2), never audited.
  *
+ * Per-route options (v1.3):
+ *   "public": true          open the route WITHOUT the fake session (login, register). If the app redirects a visitor away, that is a config error.
+ *   "viewport": {"width": 390, "height": 844}   overrides the global viewport for this route (phone layouts)
+ *   "checkOverflow": true   audit also fails when the page scrolls sideways (document wider than the viewport) and names the elements that stick out
+ *
  * Exit code: 0 pass | 1 violations | 2 usage / config / environment error.
  * One line per violation, last line:  VERIFY <cmd>: PASS|FAIL (N violations)
  * Chromium: set CHROMIUM_PATH to use a specific browser, otherwise Playwright's own (npx playwright install chromium).
@@ -52,6 +57,10 @@ function loadConfig() {
   if (!cfg.routes.length) throw new UsageError('config has no routes');
   const only = flag('--route');
   if (only) { cfg.routes = cfg.routes.filter((r) => r.name === only); if (!cfg.routes.length) throw new UsageError(`no route named "${only}"`); }
+  for (const r of cfg.routes) {
+    if (r.viewport !== undefined && !(Number.isInteger(r.viewport.width) && Number.isInteger(r.viewport.height) && r.viewport.width > 0 && r.viewport.height > 0)) throw new UsageError(`route "${r.name}": "viewport" must be {"width": <px>, "height": <px>}, got ${JSON.stringify(r.viewport)}`);
+    for (const k of ['public', 'checkOverflow']) if (r[k] !== undefined && typeof r[k] !== 'boolean') throw new UsageError(`route "${r.name}": "${k}" must be true or false, got ${JSON.stringify(r[k])}`);
+  }
   cfg.mocks = compileMocks(cfg);
   return cfg;
 }
@@ -118,10 +127,10 @@ const nearestNum = (n, list) => [...list].sort((a, b) => Math.abs(a - n) - Math.
 
 // ------------------------------------------------------------------ browser helpers
 async function openRoute(browser, cfg, route, { reduced, dsf = 1 }) {
-  const context = await browser.newContext({ viewport: cfg.viewport, deviceScaleFactor: dsf, locale: 'en-US', timezoneId: 'Asia/Jakarta', colorScheme: 'light', reducedMotion: reduced ? 'reduce' : 'no-preference' });
+  const context = await browser.newContext({ viewport: route.viewport || cfg.viewport, deviceScaleFactor: dsf, locale: 'en-US', timezoneId: 'Asia/Jakarta', colorScheme: 'light', reducedMotion: reduced ? 'reduce' : 'no-preference' });
   if (cfg.blockExternal) await context.route((url) => !url.href.startsWith(cfg.baseURL) && url.protocol.startsWith('http'), (r) => r.abort());
   // Fake session: values are written into localStorage before any page script runs (non-string values are JSON-encoded).
-  const session = (cfg.auth && cfg.auth.localStorage) || null;
+  const session = route.public ? null : (cfg.auth && cfg.auth.localStorage) || null; // a public route is opened as a visitor
   if (session) await context.addInitScript((entries) => { for (const [k, v] of entries) { try { localStorage.setItem(k, v); } catch (e) { /* opaque origin */ } } }, Object.entries(session).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
   const unmocked = [];
   if (cfg.mocks.length) await context.route((url) => url.pathname.startsWith(cfg.apiPrefix), (r) => {
@@ -138,11 +147,11 @@ async function openRoute(browser, cfg, route, { reduced, dsf = 1 }) {
   catch (e) { await context.close(); throw new UsageError(`cannot open ${url}: ${String(e.message).split('\n')[0]}`); }
   if (route.waitFor) {
     try { await page.waitForSelector(route.waitFor, { timeout: 15000 }); }
-    catch (e) { await fail(`"${route.waitFor}" never appeared; the page is at ${new URL(page.url()).pathname} (expected ${new URL(url).pathname}). Not logged in ("auth"), a wrong id in "path", or the page crashed`); }
+    catch (e) { await fail(`"${route.waitFor}" never appeared; the page is at ${new URL(page.url()).pathname} (expected ${new URL(url).pathname}). ${route.public ? 'The route is "public" (opened without a session): the page crashed, the "path" is wrong, or the app sent a visitor elsewhere' : 'Not logged in ("auth"), a wrong id in "path", or the page crashed'}`); }
   }
   // A SPA redirect (guard -> /login, "/" -> /dashboard, unknown id -> 404 page) must never be audited as if it were the route.
   const norm = (p) => p.replace(/\/+$/, '') || '/';
-  if (!route.allowRedirect && norm(new URL(page.url()).pathname) !== norm(new URL(url).pathname)) await fail(`${new URL(url).pathname} redirected to ${new URL(page.url()).pathname}; fix "path" (use the final URL), fix "auth", or set "allowRedirect": true`);
+  if (!route.allowRedirect && norm(new URL(page.url()).pathname) !== norm(new URL(url).pathname)) await fail(`${new URL(url).pathname} redirected to ${new URL(page.url()).pathname}; fix "path" (use the final URL), ${route.public ? 'check that a visitor without a session may see this page' : 'fix "auth"'}, or set "allowRedirect": true`);
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: '* { caret-color: transparent !important; }' });
   if (route.settleMs) await page.waitForTimeout(route.settleMs);
@@ -204,14 +213,29 @@ function auditRows(rows, al) {
   return [...groups.values()].sort((a, b) => b.count - a.count).map((g) => `${g.prop} ${g.value}  x${g.count}  e.g. ${g.ex.join(' | ')}  -> nearest allowed: ${g.nearest}`);
 }
 
+// Sideways scroll: the document is wider than the viewport. Names up to 3 elements whose right edge sticks out.
+function pageOverflow() {
+  const de = document.documentElement, vw = de.clientWidth, sw = Math.max(de.scrollWidth, document.body.scrollWidth);
+  if (sw <= vw) return { vw, sw, ex: [] };
+  const short = (n) => { const parts = []; for (let i = 0; n && n !== document.body && i < 3; i++, n = n.parentElement) { let t = n.tagName.toLowerCase(); if (n.id) t += '#' + n.id; else if (n.classList.length) t += '.' + [...n.classList].slice(0, 2).join('.'); parts.unshift(t); } return parts.join(' > '); };
+  const ex = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > vw + 1) { ex.push(`${short(el)} (right edge ${Math.round(r.right)}px)`); if (ex.length >= 3) break; }
+  }
+  return { vw, sw, ex };
+}
 async function runAudit(browser, cfg, route, al) {
   const { context, page, unmocked } = await openRoute(browser, cfg, route, { reduced: false, dsf: cfg.audit.deviceScaleFactor });
   const { rows, scanned } = await page.evaluate(pageAudit, { ignore: [...cfg.audit.ignoreSelectors, ...(route.ignoreSelectors || [])] });
   // The computed font-family is only the declared stack, so a web font that failed to load (typo in the URL, blocked CDN,
   // missing @import) is invisible above: the browser quietly uses a system font. Ask the browser which faces really loaded.
+  const overflow = route.checkOverflow ? await page.evaluate(pageOverflow) : null;
   const loaded = cfg.audit.checkFonts === false ? null : new Set(await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/['"]/g, '').trim().toLowerCase())));
   await context.close();
   const lines = [...unmockedLines(unmocked), ...auditRows(rows, al)];
+  if (overflow && overflow.sw > overflow.vw) lines.push(`page scrolls sideways: the document is ${overflow.sw}px wide in a ${overflow.vw}px viewport  e.g. ${overflow.ex.join(' | ') || '(no single element found; check negative margins or fixed widths)'}`);
   if (loaded) for (const fam of al.webFonts) if (!loaded.has(fam)) lines.push(`web font "${fam}" is not loaded, text silently falls back to a system font (load it with the @import in design.css or a self-hosted @font-face). Loaded now: ${[...loaded].join(', ') || 'none'}`);
   return { lines, info: `scanned ${scanned} visible elements${loaded ? `; web fonts loaded: ${[...loaded].join(', ') || 'none'}` : ''}` };
 }
