@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Register, Warm Editorial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body { margin: 0; background: #F3E9D6; }
+.ed, .ed * { box-sizing: border-box; }
+.ed a { color: inherit; text-decoration: none; }
+.ed button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+.ed button:disabled { cursor: default; }
+.ed input, .ed textarea { font: inherit; color: inherit; }
+.ed input::placeholder, .ed textarea::placeholder { color: var(--ink3); opacity: 1; }
+.ed :focus-visible { outline: 3px solid var(--s3); outline-offset: 3px; }
+.ed input:focus-visible, .ed textarea:focus-visible { outline: none; }
+.field { transition: box-shadow .15s ease, background-color .15s ease; }
+.field:focus-within { box-shadow: 4px 4px 0 var(--ink); }
+.hard { transition: transform .15s ease, box-shadow .15s ease; }
+.hard:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--sh, var(--ink)) !important; }
+.hard:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sh, var(--ink)) !important; }
+.lnk { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color .15s ease; }
+.lnk:hover { background: var(--marker); }
+.auth-shell { flex: 1 1 100%; display: flex; flex-direction: column; min-width: 0; }
+.auth-head { display: flex; align-items: center; gap: 12px; padding: 28px 40px; }
+.auth-main { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 8px 24px 72px; }
+.auth-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+.auth-sub { margin: 0; font-size: 16px; color: var(--ink2); }
+.auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--card); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+.auth-in { flex: 1 1 auto; width: 100%; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; padding: 0; }
+@media (max-width: 599px) {
+  .auth-head { padding: 24px 20px; }
+  .auth-main { gap: 20px; padding: 0 16px 40px; }
+  .auth-title { font-size: 30px; line-height: 1.05; }
+  .auth-sub { font-size: 15px; }
+  .auth-card { gap: 16px; padding: 24px 20px; box-shadow: 4px 4px 0 var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .field, .hard, .lnk { transition: none; }
+}
+</style>
+</helmet>
+<div class="ed" style="--marker: {{accent}}; --paper: #F3E9D6; --side: #EADFC8; --card: #FFFBF0; --ink: #1D1A16; --ink2: #5E5546; --ink3: #6B6151; --s1: #7C9BFF; --s2: #4A6BFF; --s3: #2A3FD0; --good: #0ca30c; --crit: #d03b3b; --gray: #857B68; --line: #DCCFB4; --track: #E8DCC2; --display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh; background: #F3E9D6; color: #1D1A16; font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif; font-size: 15px; line-height: 1.45;">
+  <div class="auth-shell">
+    <header class="auth-head">
+      <div style="width: 42px; height: 42px; border-radius: 13px; background: var(--marker); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-4deg); display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 1px; min-width: 0;">
+        <span style="font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; line-height: 1.1;">Job Tracker</span>
+        <span style="font-size: 12.5px; color: var(--ink2);">Application manager</span>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--gray); transform: rotate(-3deg);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--s1); transform: rotate(2deg);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--s2); transform: rotate(-1deg);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--s3); transform: rotate(3deg);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--marker); transform: rotate(-2deg);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--good); transform: rotate(1deg);"></span>
+        <span style="width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--ink); background: var(--crit); transform: rotate(-3deg);"></span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;">
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-sub">Start tracking every application</p>
+      </div>
+
+      <form class="auth-card" novalidate>
+        <label style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-weight: 700; font-size: 14px;">Email</span>
+          <div class="field" style="display: flex; align-items: center; height: 52px; padding: 0 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;">
+            <input class="auth-in" type="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-weight: 700; font-size: 14px;">Password</span>
+          <div class="field" style="display: flex; align-items: center; height: 52px; padding: 0 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;">
+            <input class="auth-in" type="password" value="{{password}}" onChange="{{onPassword}}" placeholder="At least 8 characters" autocomplete="new-password">
+          </div>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 8px;">
+          <span style="font-weight: 700; font-size: 14px;">Confirm password</span>
+          <sc-if value="{{mismatch}}" hint-placeholder-val="{{ false }}">
+            <div class="field" style="display: flex; align-items: center; height: 52px; padding: 0 16px; background: var(--card); border: 2px solid var(--crit); border-radius: 16px; box-shadow: 3px 3px 0 var(--crit);">
+              <input class="auth-in" type="password" value="{{confirm}}" onChange="{{onConfirm}}" placeholder="Repeat your password" autocomplete="new-password" aria-invalid="true" aria-describedby="confirm-error">
+            </div>
+            <span id="confirm-error" role="alert" style="display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13.5px; color: var(--crit);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d03b3b" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+              Passwords don't match
+            </span>
+          </sc-if>
+          <sc-if value="{{matchOk}}" hint-placeholder-val="{{ true }}">
+            <div class="field" style="display: flex; align-items: center; height: 52px; padding: 0 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;">
+              <input class="auth-in" type="password" value="{{confirm}}" onChange="{{onConfirm}}" placeholder="Repeat your password" autocomplete="new-password">
+            </div>
+          </sc-if>
+        </label>
+        <button type="submit" class="hard" style="--sh: var(--marker); height: 52px; width: 100%; margin-top: 4px; border-radius: 26px; border: 2px solid var(--ink); background: var(--ink); color: var(--card); box-shadow: 4px 4px 0 var(--marker); font-weight: 700; font-size: 16px; text-align: center;">Create account</button>
+        <p style="margin: 6px 0 0; text-align: center; font-size: 15px; color: var(--ink2);">Already have an account? <a class="lnk" href="B-Login.dc.html" style="color: var(--ink); font-weight: 700;">Sign in</a></p>
+      </form>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFD23F","options":["#FFD23F","#9BE7C4","#FFA3C7"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const password = st.password || '';
+    const confirm = st.confirm || '';
+    const mismatch = confirm.length > 0 && confirm !== password;
+    return {
+      accent: this.props.accent ?? '#FFD23F',
+      password,
+      confirm,
+      mismatch,
+      matchOk: !mismatch,
+      onPassword: (e) => this.setState({ password: e.target.value }),
+      onConfirm: (e) => this.setState({ confirm: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>
