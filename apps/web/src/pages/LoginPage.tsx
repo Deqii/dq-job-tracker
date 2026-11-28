@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { FormEvent } from 'react';
 
-import { AuthShell } from '../components/AuthShell';
 import { ErrorMessage, InlineError } from '../components/ErrorMessage';
 import { Spinner } from '../components/Spinner';
 import { useAuth } from '../hooks/auth-context';
@@ -49,51 +48,238 @@ export function LoginPage() {
   };
 
   return (
-    <AuthShell title="Welcome back" subtitle="Sign in to your job application tracker">
-      <form onSubmit={(event) => void handleSubmit(event)} className="space-y-4" noValidate>
-        <div>
-          <label htmlFor="email" className="label">
-            Email
-          </label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            className="input"
-            value={values.email}
-            onChange={(event) => setField('email', event.target.value)}
-            placeholder="you@example.com"
-            autoFocus
-          />
-          {errors.email ? <InlineError message={errors.email} /> : null}
-        </div>
-        <div>
-          <label htmlFor="password" className="label">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            className="input"
-            value={values.password}
-            onChange={(event) => setField('password', event.target.value)}
-            placeholder="••••••••"
-          />
-          {errors.password ? <InlineError message={errors.password} /> : null}
-        </div>
-        <ErrorMessage message={formError} />
-        <button type="submit" className="btn btn-primary btn-md w-full" disabled={submitting}>
-          {submitting ? <Spinner className="h-4 w-4" /> : null}
-          Sign in
-        </button>
-      </form>
-      <p className="mt-6 text-center text-sm text-slate-500">
-        Don&apos;t have an account?{' '}
-        <Link to="/register" className="font-medium text-brand-600 hover:text-brand-700">
-          Create one
-        </Link>
-      </p>
-    </AuthShell>
+    <div className="ed">
+      <div className="auth-shell">
+        <header className="auth-head">
+          <div
+            style={{
+              width: 42,
+              height: 42,
+              borderRadius: 13,
+              background: 'var(--marker)',
+              border: '2px solid var(--ink)',
+              boxShadow: '3px 3px 0 var(--ink)',
+              transform: 'rotate(-4deg)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flex: '0 0 auto',
+            }}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1D1A16"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            </svg>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 1, minWidth: 0 }}>
+            <span
+              style={{
+                fontFamily: 'var(--display)',
+                fontWeight: 800,
+                fontSize: 20,
+                letterSpacing: '-0.02em',
+                lineHeight: 1.1,
+              }}
+            >
+              Job Tracker
+            </span>
+            <span style={{ fontSize: 12.5, color: 'var(--ink2)' }}>Application manager</span>
+          </div>
+        </header>
+
+        <main className="auth-main">
+          <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--gray)',
+                transform: 'rotate(-3deg)',
+              }}
+            ></span>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--s1)',
+                transform: 'rotate(2deg)',
+              }}
+            ></span>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--s2)',
+                transform: 'rotate(-1deg)',
+              }}
+            ></span>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--s3)',
+                transform: 'rotate(3deg)',
+              }}
+            ></span>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--marker)',
+                transform: 'rotate(-2deg)',
+              }}
+            ></span>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--good)',
+                transform: 'rotate(1deg)',
+              }}
+            ></span>
+            <span
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 6,
+                border: '2px solid var(--ink)',
+                background: 'var(--crit)',
+                transform: 'rotate(-3deg)',
+              }}
+            ></span>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 10,
+              textAlign: 'center',
+            }}
+          >
+            <h1 className="auth-title">Welcome back</h1>
+            <p className="auth-sub">Sign in to your job application tracker</p>
+          </div>
+
+          <form className="auth-card" onSubmit={(event) => void handleSubmit(event)} noValidate>
+            <label htmlFor="email" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={{ fontWeight: 700, fontSize: 14 }}>Email</span>
+              <div
+                className="field"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  height: 52,
+                  padding: '0 16px',
+                  background: 'var(--card)',
+                  border: '2px solid var(--ink)',
+                  borderRadius: 16,
+                }}
+              >
+                <input
+                  id="email"
+                  className="auth-in"
+                  type="email"
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  value={values.email}
+                  onChange={(event) => setField('email', event.target.value)}
+                />
+              </div>
+              {errors.email ? <InlineError message={errors.email} /> : null}
+            </label>
+            <label htmlFor="password" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <span style={{ fontWeight: 700, fontSize: 14 }}>Password</span>
+              <div
+                className="field"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  height: 52,
+                  padding: '0 16px',
+                  background: 'var(--card)',
+                  border: '2px solid var(--ink)',
+                  borderRadius: 16,
+                }}
+              >
+                <input
+                  id="password"
+                  className="auth-in"
+                  type="password"
+                  placeholder="Your password"
+                  autoComplete="current-password"
+                  value={values.password}
+                  onChange={(event) => setField('password', event.target.value)}
+                />
+              </div>
+              {errors.password ? <InlineError message={errors.password} /> : null}
+            </label>
+            <ErrorMessage message={formError} />
+            <button
+              type="submit"
+              className="hard"
+              disabled={submitting}
+              style={{
+                ['--sh' as string]: 'var(--marker)',
+                height: 52,
+                width: '100%',
+                marginTop: 4,
+                borderRadius: 26,
+                border: '2px solid var(--ink)',
+                background: 'var(--ink)',
+                color: 'var(--card)',
+                boxShadow: '4px 4px 0 var(--marker)',
+                fontWeight: 700,
+                fontSize: 16,
+                textAlign: 'center',
+              }}
+            >
+              {submitting ? <Spinner className="h-4 w-4" /> : null}
+              Sign in
+            </button>
+            <p
+              style={{
+                margin: '6px 0 0',
+                textAlign: 'center',
+                fontSize: 15,
+                color: 'var(--ink2)',
+              }}
+            >
+              Don&apos;t have an account?{' '}
+              <Link
+                className="lnk"
+                to="/register"
+                style={{ color: 'var(--ink)', fontWeight: 700 }}
+              >
+                Create one
+              </Link>
+            </p>
+          </form>
+        </main>
+      </div>
+    </div>
   );
 }
