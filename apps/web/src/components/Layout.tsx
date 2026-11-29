@@ -139,7 +139,7 @@ export function Layout() {
     <div className="min-h-screen">
       {/* Mobile shell only. Hidden from lg up. */}
       <div className="lg:hidden">
-        <header className="jt-shell-header" style={{ position: 'sticky', top: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '14px 18px', background: 'var(--side)', borderBottom: '2px solid var(--ink)' }}>
+        <header className="jt-shell-header" style={{ position: 'sticky', top: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '14px 18px', background: 'var(--side)', borderBottom: '2px solid var(--ink)', fontFamily: "'Instrument Sans', 'Segoe UI', system-ui, sans-serif", color: 'var(--ink)' }}>
           <BrandMark />
           <button
             type="button"
@@ -222,7 +222,7 @@ export function Layout() {
       {mobileOpen ? (
         <div className="lg:hidden">
           <div className="jt-shell-overlay" style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'var(--ink)' }} onClick={() => setMobileOpen(false)} aria-hidden="true" />
-          <aside className="jt-shell-panel" style={{ position: 'fixed', top: 0, bottom: 0, left: 0, zIndex: 51, width: '280px', maxWidth: '85vw', display: 'flex', flexDirection: 'column', background: 'var(--side)', borderRight: '2px solid var(--ink)' }}>
+          <aside className="jt-shell-panel" style={{ position: 'fixed', top: 0, bottom: 0, left: 0, zIndex: 51, width: '280px', maxWidth: '85vw', display: 'flex', flexDirection: 'column', background: 'var(--side)', borderRight: '2px solid var(--ink)', fontFamily: "'Instrument Sans', 'Segoe UI', system-ui, sans-serif", color: 'var(--ink)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '18px 18px 0' }}>
               <BrandMark />
               <button
