@@ -214,7 +214,7 @@ export function ApplicationDetailPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        <div className="jt-detail-tags" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
           {tagsEdit.map((tag) => (
             <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', height: '36px', padding: '0 6px 0 14px', border: '2px solid var(--ink)', borderRadius: '18px', background: 'var(--paper)', fontSize: '14px', fontWeight: 700 }}>
               <span>#{tag}</span>

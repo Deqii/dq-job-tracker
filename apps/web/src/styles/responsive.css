@@ -35,6 +35,7 @@
   .jt-apps-actions > * { flex: 1 1 auto; justify-content: center; }
   .jt-apps-filters { flex-direction: column !important; align-items: stretch !important; }
   .jt-apps-chips { flex-wrap: nowrap !important; overflow-x: auto; max-width: 100%; }
+  .jt-apps-chips > * { flex: 0 0 auto; white-space: nowrap; overflow-wrap: normal; }
   .jt-apps-boardtoggle { align-self: flex-start; }
   .jt-apps-board { flex-direction: column !important; }
   .jt-apps-col-main, .jt-apps-col-side { flex: 1 1 100% !important; }
@@ -52,6 +53,8 @@
   .jt-detail-cols { flex-direction: column !important; }
   .jt-detail-col-main, .jt-detail-col-side { flex: 1 1 100% !important; }
   .jt-detail-jd, .jt-detail-notes { overflow-wrap: anywhere; }
+  .jt-detail-tags { flex-wrap: nowrap !important; overflow-x: auto; max-width: 100%; }
+  .jt-detail-tags > * { flex: 0 0 auto; white-space: nowrap; overflow-wrap: normal; }
 
   .jt-form-h1 { font-size: 30px !important; line-height: 1.06 !important; overflow-wrap: anywhere; }
   .jt-form-layout { flex-direction: column !important; align-items: stretch !important; }
