@@ -31,6 +31,8 @@
     { "name": "form", "path": "/applications/new", "waitFor": "main >> text=#linkedin", "reference": "design/reference/form.png", "expectAnimations": ["pop"] },
     { "name": "form-edit", "path": "/applications/8f14e45f-ceea-4672-9a4c-0a4b2e9c1d11/edit", "waitFor": "main >> text=#linkedin", "expectAnimations": ["pop"] },
     { "name": "login", "path": "/login", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/login.png", "public": true, "checkOverflow": true },
-    { "name": "login-m", "path": "/login", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/login-m.png", "public": true, "checkOverflow": true, "viewport": { "width": 390, "height": 844 } }
+    { "name": "login-m", "path": "/login", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/login-m.png", "public": true, "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "register", "path": "/register", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/register.png", "public": true, "checkOverflow": true },
+    { "name": "register-m", "path": "/register", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/register-m.png", "public": true, "checkOverflow": true, "viewport": { "width": 390, "height": 844 } }
   ]
 }
