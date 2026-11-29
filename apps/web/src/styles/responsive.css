@@ -4,3 +4,9 @@
  * already allowed by design.css / tokens.json. Desktop rules stay inline in
  * the components; overrides here use !important to win over inline styles.
  */
+
+@media (max-width: 599px) {
+  .jt-shell-main { padding: 0 16px 40px !important; }
+  .jt-shell-header { padding: 12px 16px; }
+  .jt-shell-panel { width: 86vw; max-width: 320px; }
+}

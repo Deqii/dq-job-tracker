@@ -34,49 +34,54 @@ function displayName(email: string | undefined, capitalizeFirst = false): string
   return capitalizeFirst ? local.charAt(0).toUpperCase() + local.slice(1) : local;
 }
 
-// TODO(legacy): kept only for below-lg widths. Remove once the mobile shell is redesigned.
 function BrandMark() {
   return (
-    <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
-          <path d="M4 8h16M4 13h16M4 18h10" />
-        </svg>
+    <div className="jt-shell-brand" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+      <div style={{ width: '38px', height: '38px', borderRadius: '13px', background: 'var(--marker)', border: '2px solid var(--ink)', boxShadow: '3px 3px 0 var(--ink)', transform: 'rotate(-4deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
       </div>
-      <div className="leading-tight">
-        <p className="text-sm font-semibold text-slate-900">Job Tracker</p>
-        <p className="text-xs text-slate-500">Application manager</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0 }}>
+        <span style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '18px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Job Tracker</span>
+        <span style={{ fontSize: '12px', color: 'var(--ink2)' }}>Application manager</span>
       </div>
     </div>
   );
 }
 
-// TODO(legacy): kept only for the below-lg slide-over.
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <nav className="mt-6 space-y-1">
+    <nav className="jt-shell-nav" aria-label="Main" style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
       {NAV_ITEMS.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
           onClick={onNavigate}
-          className={({ isActive }) =>
-            `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
-              isActive
-                ? 'bg-brand-50 text-brand-700'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-            }`
-          }
+          className={({ isActive }) => (isActive ? '' : 'nav-b')}
+          style={({ isActive }) => ({
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            height: '44px',
+            padding: '0 16px',
+            borderRadius: '22px',
+            border: isActive ? '2px solid var(--ink)' : '2px solid transparent',
+            background: isActive ? 'var(--ink)' : undefined,
+            color: isActive ? 'var(--card)' : 'var(--ink2)',
+            fontWeight: isActive ? 700 : 600,
+          })}
         >
-          <span className="flex h-5 w-5 items-center justify-center">{NAV_ICONS[item.to]}</span>
-          {item.label}
+          {({ isActive }) => (
+            <>
+              <span style={{ display: 'flex', color: isActive ? 'var(--marker)' : undefined }}>{NAV_ICONS[item.to]}</span>
+              <span>{item.label}</span>
+            </>
+          )}
         </NavLink>
       ))}
     </nav>
   );
 }
 
-// TODO(legacy): kept only for the below-lg shell.
 function UserFooter() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -87,18 +92,19 @@ function UserFooter() {
   };
 
   return (
-    <div className="border-t border-slate-200 p-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700">
+    <div className="jt-shell-footer" style={{ borderTop: '2px dashed var(--ink3)', padding: '16px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ width: '40px', height: '40px', borderRadius: '50%', border: '2px solid var(--ink)', background: 'var(--marker)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--display)', fontWeight: 800, fontSize: '16px', flex: '0 0 auto' }}>
           {(user?.email[0] ?? '?').toUpperCase()}
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium text-slate-800">{user?.email}</p>
+        <div style={{ minWidth: 0, flex: '1 1 auto' }}>
+          <p style={{ margin: 0, fontSize: '14px', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user?.email}</p>
         </div>
         <button
           type="button"
           onClick={handleLogout}
-          className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+          className="nav-b"
+          style={{ width: '44px', height: '44px', borderRadius: '50%', border: '2px solid transparent', color: 'var(--ink2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}
           aria-label="Log out"
           title="Log out"
         >
@@ -131,18 +137,21 @@ export function Layout() {
 
   return (
     <div className="min-h-screen">
-      {/* TODO(legacy): mobile shell only. Hidden from lg up. */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
-        <BrandMark />
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
-          aria-label="Open menu"
-        >
-          <IconMenu className="h-5 w-5" />
-        </button>
-      </header>
+      {/* Mobile shell only. Hidden from lg up. */}
+      <div className="lg:hidden">
+        <header className="jt-shell-header" style={{ position: 'sticky', top: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '14px 18px', background: 'var(--side)', borderBottom: '2px solid var(--ink)' }}>
+          <BrandMark />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="jt-shell-iconbtn"
+            style={{ width: '44px', height: '44px', borderRadius: '50%', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', color: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}
+            aria-label="Open menu"
+          >
+            <IconMenu className="h-5 w-5" />
+          </button>
+        </header>
+      </div>
 
       <div className="ed" style={{ '--sticker-base': stickerBase } as CSSProperties}>
         <div className="hidden lg:flex">
@@ -204,28 +213,29 @@ export function Layout() {
           </aside>
         </div>
 
-        <main style={{ flex: '999 1 560px', minWidth: 0, padding: '0 32px 48px' }}>
+        <main className="jt-shell-main" style={{ flex: '999 1 560px', minWidth: 0, padding: '0 32px 48px' }}>
           <Outlet />
         </main>
       </div>
 
-      {/* TODO(legacy): mobile slide-over only. Hidden from lg up. */}
+      {/* Mobile slide-over only. Hidden from lg up. */}
       {mobileOpen ? (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setMobileOpen(false)} aria-hidden="true" />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-white shadow-xl">
-            <div className="flex items-center justify-between px-4 pt-5">
+        <div className="lg:hidden">
+          <div className="jt-shell-overlay" style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'var(--ink)' }} onClick={() => setMobileOpen(false)} aria-hidden="true" />
+          <aside className="jt-shell-panel" style={{ position: 'fixed', top: 0, bottom: 0, left: 0, zIndex: 51, width: '280px', maxWidth: '85vw', display: 'flex', flexDirection: 'column', background: 'var(--side)', borderRight: '2px solid var(--ink)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '18px 18px 0' }}>
               <BrandMark />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                className="jt-shell-iconbtn"
+                style={{ width: '44px', height: '44px', borderRadius: '50%', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', color: 'var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}
                 aria-label="Close menu"
               >
                 <IconClose className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-3">
+            <div style={{ flex: '1 1 auto', overflowY: 'auto', padding: '0 14px 16px' }}>
               <NavItems onNavigate={() => setMobileOpen(false)} />
             </div>
             <UserFooter />
