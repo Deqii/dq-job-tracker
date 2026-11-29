@@ -15,7 +15,7 @@ export const registerSchema = z
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ['confirmPassword'],
-    message: 'Passwords do not match',
+    message: "Passwords don't match",
   });
 
 export const companySchema = z.object({
