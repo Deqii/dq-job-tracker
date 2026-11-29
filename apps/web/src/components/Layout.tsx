@@ -141,8 +141,8 @@ export function Layout() {
   return (
     <div className="min-h-screen">
       {/* Mobile shell only. Hidden from lg up. */}
-      <div className="lg:hidden">
-        <header className="jt-shell-header" style={{ position: 'sticky', top: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '14px 18px', background: 'var(--side)', borderBottom: '2px solid var(--ink)', fontFamily: "'Instrument Sans', 'Segoe UI', system-ui, sans-serif", color: 'var(--ink)' }}>
+      <div className="lg:hidden" style={{ position: 'sticky', top: 0, zIndex: 20 }}>
+        <header className="jt-shell-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', padding: '14px 18px', background: 'var(--side)', borderBottom: '2px solid var(--ink)', fontFamily: "'Instrument Sans', 'Segoe UI', system-ui, sans-serif", color: 'var(--ink)' }}>
           <BrandMark />
           <button
             type="button"
