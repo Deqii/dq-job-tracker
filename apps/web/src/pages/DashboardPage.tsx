@@ -199,31 +199,31 @@ export function DashboardPage() {
 
   return (
     <div>
-      <header style={{ padding: '20px 0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 16px' }}>
+      <header className="jt-dash-header" style={{ padding: '20px 0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 16px' }}>
         {/* TODO: dashboard search has no behavior yet. */}
-        <label className="field" style={{ flex: '1 1 280px', maxWidth: '520px', height: '48px', display: 'flex', alignItems: 'center', gap: '10px', padding: '0 18px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', color: 'var(--ink3)' }}>
+        <label className="field jt-dash-search" style={{ flex: '1 1 280px', maxWidth: '520px', height: '48px', display: 'flex', alignItems: 'center', gap: '10px', padding: '0 18px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', color: 'var(--ink3)' }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
           <input type="text" aria-label="Search companies, roles, notes" placeholder="Search companies, roles, notes" style={{ flex: '1 1 auto', minWidth: 0, height: '100%', background: 'transparent', border: 0, fontSize: '15px', color: 'var(--ink)' }} />
           <span style={{ fontSize: '11.5px', fontWeight: 600, border: '1.5px solid var(--ink3)', borderRadius: '7px', padding: '2px 7px', color: 'var(--ink3)' }}>Ctrl K</span>
         </label>
         {/* TODO: notifications have no model in the app yet. */}
-        <button type="button" className="hard" aria-label="Notifications" style={{ marginLeft: 'auto', width: '48px', height: '48px', borderRadius: '50%', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button type="button" className="hard jt-dash-notify" aria-label="Notifications" style={{ marginLeft: 'auto', width: '48px', height: '48px', borderRadius: '50%', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
         </button>
-        <Link className="hard" to="/applications/new" style={{ '--sh': 'var(--marker)', height: '48px', padding: '0 22px', borderRadius: '24px', border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', boxShadow: '4px 4px 0 var(--sh)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' } as CSSProperties}>
+        <Link className="hard jt-dash-new" to="/applications/new" style={{ '--sh': 'var(--marker)', height: '48px', padding: '0 22px', borderRadius: '24px', border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', boxShadow: '4px 4px 0 var(--sh)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' } as CSSProperties}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
           <span>New application</span>
         </Link>
       </header>
 
-      <section style={{ marginTop: '4px', background: 'var(--marker)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '34px 36px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '28px 40px' }}>
-        <div style={{ flex: '1 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <h1 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '60px', lineHeight: 1, letterSpacing: '-0.035em', textWrap: 'balance' }}>{greetingFor(new Date())}, {displayName}.</h1>
+      <section className="jt-dash-hero" style={{ marginTop: '4px', background: 'var(--marker)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '34px 36px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '28px 40px' }}>
+        <div className="jt-dash-hero-copy" style={{ flex: '1 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          <h1 className="jt-dash-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '60px', lineHeight: 1, letterSpacing: '-0.035em', textWrap: 'balance' }}>{greetingFor(new Date())}, {displayName}.</h1>
           <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '40ch', textWrap: 'pretty' }}>
             {followUps.count} {plural(followUps.count, 'application')} {followUps.count === 1 ? 'is' : 'are'} waiting on a follow-up. {inProgress} are in progress: {assessmentCount} {plural(assessmentCount, 'assessment')}, {interviewStageCount} {plural(interviewStageCount, 'interview')}.
           </p>
           {/* TODO: quick add does not parse links or create an application yet. */}
-          <div style={{ display: 'flex', gap: '12px', maxWidth: '480px', marginTop: '4px' }}>
+          <div className="jt-dash-quickadd" style={{ display: 'flex', gap: '12px', maxWidth: '480px', marginTop: '4px' }}>
             <label className="field" style={{ flex: '1 1 auto', minWidth: 0, height: '52px', display: 'flex', alignItems: 'center', padding: '0 20px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '26px' }}>
               <input type="text" aria-label="Paste a job link or type a company" placeholder="Paste a job link or type a company" style={{ width: '100%', height: '100%', background: 'transparent', border: 0, fontSize: '15px', color: 'var(--ink)' }} />
             </label>
@@ -231,7 +231,7 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div style={{ flex: '1 1 360px', minWidth: 0, background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '22px', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <div className="jt-dash-hero-panel" style={{ flex: '1 1 360px', minWidth: 0, background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '22px', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '4px 12px' }}>
             <span style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: '18px', letterSpacing: '-0.015em' }}>Where your {total} applications stand</span>
             <span style={{ fontSize: '13px', color: 'var(--ink3)' }}>One cell per application</span>
@@ -257,15 +257,15 @@ export function DashboardPage() {
         </div>
       </section>
 
-      <section aria-label="Key numbers" style={{ marginTop: '32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '20px' }}>
+      <section className="jt-dash-stats" aria-label="Key numbers" style={{ marginTop: '32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '20px' }}>
         <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '20px', boxShadow: '4px 4px 0 var(--ink)', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Applications sent</span>
-          <span style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{Math.round(total * eased)}</span>
+          <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{Math.round(total * eased)}</span>
           <span style={{ fontSize: '13.5px', color: 'var(--ink3)' }}>{counts[ApplicationStatus.APPLIED]} waiting for a reply</span>
         </div>
         <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '20px', boxShadow: '4px 4px 0 var(--ink)', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Response rate</span>
-          <span style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{(responseRate * eased).toFixed(1)}%</span>
+          <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{(responseRate * eased).toFixed(1)}%</span>
           <div style={{ height: '12px', borderRadius: '6px', background: '#DDE4FF', margin: '4px 0', overflow: 'hidden' }}>
             <div className="bar" style={{ height: '100%', width: `${Math.min(100, responseRate)}%`, background: 'var(--s2)', borderRadius: '6px' }}></div>
           </div>
@@ -273,7 +273,7 @@ export function DashboardPage() {
         </div>
         <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '20px', boxShadow: '4px 4px 0 var(--ink)', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Interview rate</span>
-          <span style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{(interviewRate * eased).toFixed(1)}%</span>
+          <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{(interviewRate * eased).toFixed(1)}%</span>
           <div style={{ height: '12px', borderRadius: '6px', background: '#DDE4FF', margin: '4px 0', overflow: 'hidden' }}>
             <div className="bar" style={{ height: '100%', width: `${Math.min(100, interviewRate)}%`, background: 'var(--s2)', borderRadius: '6px' }}></div>
           </div>
@@ -282,15 +282,15 @@ export function DashboardPage() {
         <div style={{ border: '2px dashed var(--ink)', borderRadius: '20px', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Offers</span>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-            <span style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{offers}</span>
+            <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{offers}</span>
             <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 8h20v12a10 10 0 0 1-20 0z" style={{ fill: 'var(--marker)' }}></path><path d="M14 12H8a5 5 0 0 0 6 7"></path><path d="M34 12h6a5 5 0 0 1-6 7"></path><path d="M24 30v6"></path><path d="M16 42h16"></path><path d="M19 36h10v6H19z" style={{ fill: 'var(--marker)' }}></path></svg>
           </div>
           <span style={{ fontSize: '13.5px', color: 'var(--ink3)' }}>{offerNote}</span>
         </div>
       </section>
 
-      <section style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '24px' }}>
-        <div style={{ flex: '1.2 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      <section className="jt-dash-cols" style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '24px' }}>
+        <div className="jt-dash-col-a" style={{ flex: '1.2 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px' }}>
             <h2 style={{ margin: '0 0 16px', fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>From sent to offer</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -385,7 +385,7 @@ export function DashboardPage() {
           </section>
         </div>
 
-        <div style={{ flex: '1 1 440px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="jt-dash-col-b" style={{ flex: '1 1 440px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Needs follow-up</h2>

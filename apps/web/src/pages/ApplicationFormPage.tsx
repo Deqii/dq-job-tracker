@@ -349,7 +349,7 @@ export function ApplicationFormPage() {
       </header>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <h1 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '52px', lineHeight: 1.02, letterSpacing: '-0.035em', textWrap: 'balance' }}>
+        <h1 className="jt-form-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '52px', lineHeight: 1.02, letterSpacing: '-0.035em', textWrap: 'balance' }}>
           {isEdit ? `Edit ${editingApp?.roleTitle ?? 'application'}` : 'Log a new application'}
         </h1>
         <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '56ch' }}>
@@ -367,8 +367,9 @@ export function ApplicationFormPage() {
           void submit('save');
         }}
       >
-        <div style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '24px' }}>
+        <div className="jt-form-layout" style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '24px' }}>
           <section
+            className="jt-form-card"
             style={{
               flex: '1.6 1 560px',
               minWidth: 0,
@@ -491,7 +492,7 @@ export function ApplicationFormPage() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '28px', borderTop: '2px dashed var(--line)' }}>
               <h2 style={headingStyle}>Details</h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '18px 20px' }}>
+              <div className="jt-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '18px 20px' }}>
                 <label style={fieldLabelStyle}>
                   <span style={labelTextStyle}>Posting URL</span>
                   <span className="field" style={fieldBoxStyle}>
@@ -636,7 +637,7 @@ export function ApplicationFormPage() {
                 ) : null}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '18px 20px', alignItems: 'start' }}>
+              <div className="jt-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '18px 20px', alignItems: 'start' }}>
                 <label style={fieldLabelStyle}>
                   <span style={labelTextStyle}>Applied date</span>
                   <span className="field" style={fieldBoxStyle}>
@@ -658,7 +659,7 @@ export function ApplicationFormPage() {
             </div>
           </section>
 
-          <aside style={{ flex: '1 1 340px', minWidth: 0, position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <aside className="jt-form-aside" style={{ flex: '1 1 340px', minWidth: 0, position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <section
               style={{
                 background: 'var(--card)',
@@ -712,6 +713,7 @@ export function ApplicationFormPage() {
             </section>
 
             <section
+              className="jt-form-preview"
               style={{
                 background: 'var(--side)',
                 border: '2px solid var(--ink)',
@@ -787,6 +789,7 @@ export function ApplicationFormPage() {
         ) : null}
 
         <div
+          className="jt-form-bar"
           style={{
             position: 'sticky',
             bottom: '16px',

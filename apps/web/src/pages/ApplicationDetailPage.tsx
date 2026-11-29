@@ -92,7 +92,7 @@ export function ApplicationDetailPage() {
   if (isError || !application) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        <Link className="back" to="/applications" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '10px', height: '44px', padding: '0 20px 0 16px', borderRadius: '22px', border: '2px solid var(--ink)', background: 'var(--card)', fontWeight: 700, fontSize: '14px' }}>
+        <Link className="back jt-detail-back" to="/applications" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '10px', height: '44px', padding: '0 20px 0 16px', borderRadius: '22px', border: '2px solid var(--ink)', background: 'var(--card)', fontWeight: 700, fontSize: '14px' }}>
           <span className="arr" style={{ display: 'flex' }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
           </span>
@@ -175,7 +175,7 @@ export function ApplicationDetailPage() {
   return (
     <div style={{ '--sticker-base': '300ms' } as CSSProperties}>
       <header style={{ padding: '22px 0 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 16px' }}>
-        <Link className="back" to="/applications" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', height: '44px', padding: '0 20px 0 16px', borderRadius: '22px', border: '2px solid var(--ink)', background: 'var(--card)', fontWeight: 700, fontSize: '14px' }}>
+        <Link className="back jt-detail-back" to="/applications" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', height: '44px', padding: '0 20px 0 16px', borderRadius: '22px', border: '2px solid var(--ink)', background: 'var(--card)', fontWeight: 700, fontSize: '14px' }}>
           <span className="arr" style={{ display: 'flex' }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
           </span>
@@ -183,11 +183,11 @@ export function ApplicationDetailPage() {
         </Link>
       </header>
 
-      <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '28px 32px 30px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px 24px' }}>
+      <section className="jt-detail-hero" style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '28px 32px 30px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+        <div className="jt-detail-head" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px 24px' }}>
           <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 18px' }}>
-              <h1 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '48px', lineHeight: 1.02, letterSpacing: '-0.035em', textWrap: 'balance' }}>{application.roleTitle}</h1>
+              <h1 className="jt-detail-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '48px', lineHeight: 1.02, letterSpacing: '-0.035em', textWrap: 'balance' }}>{application.roleTitle}</h1>
               <span className={stickerToggle ? 're-a' : 're-b'} style={{ '--r': '-3deg', '--ping': '#fff', display: 'flex', alignItems: 'center', gap: '8px', padding: '5px 14px 5px 12px', border: '2px solid var(--ink)', borderRadius: '999px', boxShadow: '3px 3px 0 var(--ink)', background: stage.bg, color: stage.fg, fontSize: '14px', fontWeight: 800, whiteSpace: 'nowrap' } as CSSProperties}>
                 {stage.live ? (
                   <span className="live" style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#fff', flex: '0 0 auto' }}></span>
@@ -196,13 +196,13 @@ export function ApplicationDetailPage() {
               </span>
             </div>
             {application.company ? (
-              <Link className="lnk" to={`/companies/${application.company.id}`} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '20px', fontWeight: 600 }}>
+              <Link className="lnk jt-detail-company" to={`/companies/${application.company.id}`} style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '20px', fontWeight: 600 }}>
                 <span>{application.company.name}</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
               </Link>
             ) : null}
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+          <div className="jt-detail-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <Link className="hard" to={`/applications/${application.id}/edit`} style={{ height: '46px', padding: '0 20px', borderRadius: '23px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               <span>Edit</span>
@@ -214,7 +214,7 @@ export function ApplicationDetailPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        <div className="jt-detail-tags" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
           {tagsEdit.map((tag) => (
             <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', height: '36px', padding: '0 6px 0 14px', border: '2px solid var(--ink)', borderRadius: '18px', background: 'var(--paper)', fontSize: '14px', fontWeight: 700 }}>
               <span>#{tag}</span>
@@ -223,7 +223,7 @@ export function ApplicationDetailPage() {
               </button>
             </span>
           ))}
-          <label className="field tagfield" style={{ flex: '0 1 300px', height: '38px', display: 'flex', alignItems: 'center', padding: '0 16px', border: '2px dashed var(--ink3)', borderRadius: '19px' }}>
+          <label className="field tagfield jt-detail-tagfield" style={{ flex: '0 1 300px', height: '38px', display: 'flex', alignItems: 'center', padding: '0 16px', border: '2px dashed var(--ink3)', borderRadius: '19px' }}>
             <input
               type="text"
               aria-label="Add a tag"
@@ -243,7 +243,7 @@ export function ApplicationDetailPage() {
         </div>
         {tagsError ? <ErrorMessage message={tagsError} /> : null}
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '22px 24px', paddingTop: '22px', borderTop: '2px dashed var(--line)' }}>
+        <div className="jt-detail-facts" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '22px 24px', paddingTop: '22px', borderTop: '2px dashed var(--line)' }}>
           <Fact label="Applied" icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>}>
             {formatDate(application.appliedAt)}
           </Fact>
@@ -282,8 +282,8 @@ export function ApplicationDetailPage() {
         </div>
       </section>
 
-      <section style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: '24px' }}>
-        <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      <section className="jt-detail-cols" style={{ marginTop: '28px', display: 'flex', flexWrap: 'wrap', alignItems: 'stretch', gap: '24px' }}>
+        <div className="jt-detail-col-main" style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Update status</h2>
@@ -411,14 +411,14 @@ export function ApplicationDetailPage() {
           </section>
         </div>
 
-        <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        <div className="jt-detail-col-side" style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px 12px' }}>
               <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Job description</h2>
               <span className="sticker" style={{ '--r': '3deg', '--d': '200ms', padding: '3px 12px', border: '2px solid var(--ink)', borderRadius: '999px', background: 'var(--marker)', fontSize: '12.5px', fontWeight: 800, whiteSpace: 'nowrap' } as CSSProperties}>Original snapshot</span>
             </div>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '56ch' }}>Stored verbatim on the day you applied. Never overwritten, even if the listing changed or was removed.</p>
-            <div style={{ background: 'var(--paper)', border: '2px dashed var(--ink3)', borderRadius: '18px', padding: '18px 20px', fontSize: '15px', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>
+            <div className="jt-detail-jd" style={{ background: 'var(--paper)', border: '2px dashed var(--ink3)', borderRadius: '18px', padding: '18px 20px', fontSize: '15px', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>
               {application.jobDescription || 'No description was captured for this application.'}
             </div>
           </section>
@@ -428,7 +428,7 @@ export function ApplicationDetailPage() {
               <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Notes</h2>
               <p style={{ margin: '6px 0 0', fontSize: '13.5px', lineHeight: 1.5, color: 'var(--ink2)' }}>Private to you. Whatever you want to recall before the next step.</p>
             </div>
-            <label className="field" style={{ flex: '1 1 auto', minHeight: '150px', display: 'flex', flexDirection: 'column', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '16px', padding: '12px 16px' }}>
+            <label className="field jt-detail-notes" style={{ flex: '1 1 auto', minHeight: '150px', display: 'flex', flexDirection: 'column', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '16px', padding: '12px 16px' }}>
               <textarea
                 aria-label="Notes"
                 placeholder="Interviewer names, prep notes, anything to remember…"
