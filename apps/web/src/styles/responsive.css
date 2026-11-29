@@ -39,4 +39,16 @@
   .jt-apps-col-main, .jt-apps-col-side { flex: 1 1 100% !important; }
   .jt-apps-lane { padding: 14px !important; border-radius: 20px !important; }
   .jt-apps-card { padding: 14px !important; }
+
+  .jt-detail-hero { padding: 22px 18px 24px !important; border-radius: 24px !important; }
+  .jt-detail-head { flex-direction: column !important; }
+  .jt-detail-h1 { font-size: 30px !important; line-height: 1.06 !important; overflow-wrap: anywhere; }
+  .jt-detail-company { overflow-wrap: anywhere; }
+  .jt-detail-actions { width: 100%; }
+  .jt-detail-actions > * { flex: 1 1 auto; justify-content: center; }
+  .jt-detail-tagfield { flex: 1 1 100% !important; }
+  .jt-detail-facts { grid-template-columns: 1fr !important; }
+  .jt-detail-cols { flex-direction: column !important; }
+  .jt-detail-col-main, .jt-detail-col-side { flex: 1 1 100% !important; }
+  .jt-detail-jd, .jt-detail-notes { overflow-wrap: anywhere; }
 }
