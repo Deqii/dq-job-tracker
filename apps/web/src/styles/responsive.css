@@ -24,4 +24,19 @@
   .jt-dash-stat-num { font-size: 30px !important; }
   .jt-dash-cols { flex-direction: column !important; }
   .jt-dash-col-a, .jt-dash-col-b { flex: 1 1 100% !important; }
+
+  .jt-apps-header { padding: 14px 0 12px; gap: 10px 12px; }
+  .jt-apps-search { flex: 1 1 100% !important; max-width: none !important; }
+  .jt-apps-notify { margin-left: 0 !important; }
+  .jt-apps-titlebar { flex-direction: column !important; align-items: stretch !important; }
+  .jt-apps-title { font-size: 30px !important; line-height: 1.05 !important; }
+  .jt-apps-actions { width: 100%; }
+  .jt-apps-actions > * { flex: 1 1 auto; justify-content: center; }
+  .jt-apps-filters { flex-direction: column !important; align-items: stretch !important; }
+  .jt-apps-chips { flex-wrap: wrap !important; }
+  .jt-apps-boardtoggle { align-self: flex-start; }
+  .jt-apps-board { flex-direction: column !important; }
+  .jt-apps-col-main, .jt-apps-col-side { flex: 1 1 100% !important; }
+  .jt-apps-lane { padding: 14px !important; border-radius: 20px !important; }
+  .jt-apps-card { padding: 14px !important; }
 }
