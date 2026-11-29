@@ -37,7 +37,7 @@ function displayName(email: string | undefined, capitalizeFirst = false): string
 function BrandMark() {
   return (
     <div className="jt-shell-brand" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-      <div style={{ width: '38px', height: '38px', borderRadius: '13px', background: 'var(--marker)', border: '2px solid var(--ink)', boxShadow: '3px 3px 0 var(--ink)', transform: 'rotate(-4deg)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
+      <div className="sticker" style={{ '--r': '-4deg', width: '38px', height: '38px', borderRadius: '13px', background: 'var(--marker)', border: '2px solid var(--ink)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' } as CSSProperties}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1A16" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0 }}>
@@ -48,7 +48,7 @@ function BrandMark() {
   );
 }
 
-function NavItems({ onNavigate }: { onNavigate?: () => void }) {
+function NavItems({ onNavigate, total }: { onNavigate?: () => void; total: number }) {
   return (
     <nav className="jt-shell-nav" aria-label="Main" style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
       {NAV_ITEMS.map((item) => (
@@ -73,7 +73,10 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
           {({ isActive }) => (
             <>
               <span style={{ display: 'flex', color: isActive ? 'var(--marker)' : undefined }}>{NAV_ICONS[item.to]}</span>
-              <span>{item.label}</span>
+              <span style={{ flex: '1 1 auto' }}>{item.label}</span>
+              {item.to === '/applications' ? (
+                <span className="sticker" style={{ '--r': '-4deg', '--d': '0ms', minWidth: '28px', height: '22px', padding: '0 8px', borderRadius: '11px', border: '2px solid var(--ink)', background: 'var(--marker)', color: 'var(--ink)', fontSize: '12px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center' } as CSSProperties}>{total}</span>
+              ) : null}
             </>
           )}
         </NavLink>
@@ -236,7 +239,7 @@ export function Layout() {
               </button>
             </div>
             <div style={{ flex: '1 1 auto', overflowY: 'auto', padding: '0 14px 16px' }}>
-              <NavItems onNavigate={() => setMobileOpen(false)} />
+              <NavItems onNavigate={() => setMobileOpen(false)} total={total} />
             </div>
             <UserFooter />
           </aside>
