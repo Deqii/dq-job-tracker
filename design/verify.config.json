@@ -33,6 +33,10 @@
     { "name": "login", "path": "/login", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/login.png", "public": true, "checkOverflow": true },
     { "name": "login-m", "path": "/login", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/login-m.png", "public": true, "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
     { "name": "register", "path": "/register", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/register.png", "public": true, "checkOverflow": true },
-    { "name": "register-m", "path": "/register", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/register-m.png", "public": true, "checkOverflow": true, "viewport": { "width": 390, "height": 844 } }
+    { "name": "register-m", "path": "/register", "waitFor": "main.auth-main h1.auth-title", "reference": "design/reference/register-m.png", "public": true, "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "dashboard-m", "path": "/dashboard", "waitFor": "main >> text=PERSIB Tech", "expectAnimations": ["pop", "grow-x", "fade-in", "ping"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "applications-m", "path": "/applications", "waitFor": "main >> text=PT Deptech Digital Indonesia", "expectAnimations": ["pop", "drop-in-card", "ping"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "detail-m", "path": "/applications/8f14e45f-ceea-4672-9a4c-0a4b2e9c1d11", "waitFor": "main h1:has-text(\"Fullstack Programmer\")", "expectAnimations": ["pop", "drop-in-row", "ping"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "form-m", "path": "/applications/new", "waitFor": "main >> text=#linkedin", "expectAnimations": ["pop"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } }
   ]
 }

@@ -1,0 +1,6 @@
+/*
+ * Warm Editorial phone overrides.
+ * Part of the design contract: only @media (max-width: 599px), only values
+ * already allowed by design.css / tokens.json. Desktop rules stay inline in
+ * the components; overrides here use !important to win over inline styles.
+ */

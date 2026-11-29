@@ -8,6 +8,7 @@ import { AuthProvider } from './hooks/AuthProvider';
 // Tailwind base first, then the generated design contract so its globals win.
 import './index.css';
 import '../../../design/design.css';
+import './styles/responsive.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

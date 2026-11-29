@@ -25,7 +25,7 @@ Forbidden even if it looks better: gradients, blurred or inset shadows, transluc
 - `{{a.b}}` is a value from app data, `<sc-for list="{{rows}}" as="row">` a loop, `<sc-if value="{{x}}">` a conditional, `onClick="{{fn}}"` a handler. `class` becomes `className`.
 - The root element `.ed` is the page wrapper. Set `--sticker-base` on it to the page's value in `design/motion-table.md`.
 - Per-element variables: `--d` delay, `--i` index, `--r` rotation, `--sh` shadow color, `--ping` ping color.
-- The mockups are drawn at 1440px wide with flex-wrap. The only other breakpoint is `@media (max-width: 599px)` on the login and register pages: it styles `.auth-*` classes only and lives in design.css. Every other page has no phone layout yet. Do not invent other breakpoints.
+- The mockups are drawn at 1440px wide with flex-wrap. The only other breakpoint is `@media (max-width: 599px)`: it now covers the app shell, Dashboard, Applications, Detail and Form as well as the login and register pages. The auth rules style `.auth-*` classes in design.css; the app-page rules live in `apps/web/src/styles/responsive.css`. Do not invent other breakpoints.
 
 ## Mockup versus current app
 Styling only: everything not listed here.
