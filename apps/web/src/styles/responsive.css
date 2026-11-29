@@ -55,6 +55,7 @@
   .jt-detail-jd, .jt-detail-notes { overflow-wrap: anywhere; }
   .jt-detail-tags { max-width: 100%; }
   .jt-detail-tags > span { max-width: 100%; height: auto !important; min-height: 36px; padding: 6px 6px 6px 14px !important; }
+  .jt-detail-tags > span > button { flex: 0 0 auto; min-width: 24px; }
 
   .jt-form-h1 { font-size: 30px !important; line-height: 1.06 !important; overflow-wrap: anywhere; }
   .jt-form-layout { flex-direction: column !important; align-items: stretch !important; }
