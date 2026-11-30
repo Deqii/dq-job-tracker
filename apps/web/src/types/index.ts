@@ -96,6 +96,11 @@ export interface StatusChangeInput {
   note?: string;
 }
 
+export interface DistinctValues {
+  roleTitles: string[];
+  locations: string[];
+}
+
 export interface AuthResponse {
   token: string;
   user: User;
