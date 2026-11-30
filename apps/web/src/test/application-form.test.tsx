@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -18,6 +19,7 @@ vi.mock('../lib/api', async (importOriginal) => {
 });
 
 import { CompanyCombobox } from '../components/CompanyCombobox';
+import { SuggestionCombobox } from '../components/SuggestionCombobox';
 import { ApplicationFormPage } from '../pages/ApplicationFormPage';
 import { api } from '../lib/api';
 import { ApplicationStatus, type Company } from '../types';
@@ -161,6 +163,78 @@ describe('CompanyCombobox', () => {
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('option')).not.toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+function SuggestionHarness({
+  initial = '',
+  suggestions,
+}: {
+  initial?: string;
+  suggestions: string[];
+}) {
+  const [value, setValue] = useState(initial);
+  return (
+    <SuggestionCombobox
+      id="roleTitle"
+      name="roleTitle"
+      label="Role title"
+      value={value}
+      onChange={setValue}
+      suggestions={suggestions}
+    />
+  );
+}
+
+describe('SuggestionCombobox', () => {
+  const suggestions = ['Staff Engineer', 'Senior Software Engineer', 'Engineering Manager'];
+
+  it('shows matching suggestions as the user types', async () => {
+    const user = userEvent.setup();
+    render(<SuggestionHarness suggestions={suggestions} />);
+
+    const input = screen.getByRole('combobox', { name: 'Role title' });
+    await user.click(input);
+    await user.type(input, 'engineer');
+
+    const options = screen.getAllByRole('option').map((option) => option.textContent);
+    expect(options).toEqual(['Staff Engineer', 'Senior Software Engineer', 'Engineering Manager']);
+  });
+
+  it('fills the input with the picked suggestion and closes the list', async () => {
+    const user = userEvent.setup();
+    render(<SuggestionHarness suggestions={suggestions} />);
+
+    const input = screen.getByRole('combobox', { name: 'Role title' });
+    await user.click(input);
+    await user.type(input, 'staff');
+    await user.click(screen.getByRole('option', { name: 'Staff Engineer' }));
+
+    expect(input).toHaveValue('Staff Engineer');
+    expect(screen.queryByRole('option')).not.toBeInTheDocument();
+  });
+
+  it('accepts free text that is not an existing suggestion', async () => {
+    const user = userEvent.setup();
+    render(<SuggestionHarness suggestions={suggestions} />);
+
+    const input = screen.getByRole('combobox', { name: 'Role title' });
+    await user.click(input);
+    await user.type(input, 'Product Designer');
+
+    expect(input).toHaveValue('Product Designer');
+  });
+
+  it('selects a suggestion with the keyboard', async () => {
+    const user = userEvent.setup();
+    render(<SuggestionHarness suggestions={suggestions} />);
+
+    const input = screen.getByRole('combobox', { name: 'Role title' });
+    await user.click(input);
+    await user.type(input, 'staff');
+    await user.keyboard('{Enter}');
+
+    expect(input).toHaveValue('Staff Engineer');
   });
 });
 
@@ -554,6 +628,33 @@ describe('ApplicationFormPage quick add', () => {
         tagsFetchesBefore,
       ),
     );
+  });
+  it('sources role and location suggestions from the distinct-values endpoint', async () => {
+    const user = userEvent.setup();
+    const baseImpl = getMock.getMockImplementation();
+    getMock.mockImplementation(async (url: string) => {
+      if (url === '/api/applications/distinct-values') {
+        return { data: { roleTitles: ['Staff Engineer'], locations: ['Jakarta'] } } as never;
+      }
+      return baseImpl ? baseImpl(url) : ({ data: [] } as never);
+    });
+
+    renderFormPage();
+    await screen.findByRole('combobox', { name: 'Company' });
+
+    const role = screen.getByRole('combobox', { name: 'Role title' });
+    await user.click(role);
+    await user.type(role, 'staff');
+    await user.click(await screen.findByRole('option', { name: 'Staff Engineer' }));
+    expect(role).toHaveValue('Staff Engineer');
+
+    const location = screen.getByRole('combobox', { name: 'Location' });
+    await user.click(location);
+    await user.type(location, 'jak');
+    await user.click(await screen.findByRole('option', { name: 'Jakarta' }));
+    expect(location).toHaveValue('Jakarta');
+
+    expect(getMock).toHaveBeenCalledWith('/api/applications/distinct-values');
   });
 });
 

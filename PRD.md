@@ -63,7 +63,7 @@ The tool is scoped for single-user personal use — there are no social, sharing
 
 1. **Sign up / Log in** — user registers or logs in.
 2. **Dashboard (home)** — user sees a summary of all applications grouped by status, per-tag stats, a "needs follow-up" card, plus recent activity.
-3. **Log a new application** — user adds (or selects an existing) company, then creates an application: role title, full job description pasted in, posting URL, location, salary range, and initial status ("Applied").
+3. **Log a new application** — user adds (or selects an existing) company, then creates an application: role title, full job description pasted in, posting URL, location, salary range, and initial status ("Applied"). Role title and location are select-or-new fields: as the user types, they suggest values already used on previous applications (from `/api/applications/distinct-values`) while still accepting any new text.
 4. **Update status** — as the process moves forward, the user updates the application's status (from the detail page or directly from the status badge in the applications list); each change is appended to that application's status-history log.
 5. **Add notes & tags** — user attaches prep notes, interviewer names, or labels like "referral" as the process continues; both notes and tags are editable on the application detail page.
 6. **Search past applications** — user filters by company, status, or tag to revisit a previous job description or check where things stand; the companies list can also be searched by name.

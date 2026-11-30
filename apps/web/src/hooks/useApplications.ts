@@ -6,6 +6,7 @@ import type {
   ApplicationFilters,
   ApplicationInput,
   ApplicationUpdateInput,
+  DistinctValues,
   StatusChangeInput,
 } from '../types';
 
@@ -41,6 +42,16 @@ export function useApplication(id: string) {
   });
 }
 
+export function useDistinctValues() {
+  return useQuery({
+    queryKey: ['application-distinct-values'],
+    queryFn: async () => {
+      const { data } = await api.get<DistinctValues>('/api/applications/distinct-values');
+      return data;
+    },
+  });
+}
+
 export function useCreateApplication() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -54,6 +65,7 @@ export function useCreateApplication() {
       void queryClient.invalidateQueries({ queryKey: ['companies'] });
       // Creating an application can introduce brand-new tags.
       void queryClient.invalidateQueries({ queryKey: ['tags'] });
+      void queryClient.invalidateQueries({ queryKey: ['application-distinct-values'] });
     },
   });
 }
@@ -71,6 +83,7 @@ export function useUpdateApplication() {
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       // Editing tags changes which tags exist and how they are used.
       void queryClient.invalidateQueries({ queryKey: ['tags'] });
+      void queryClient.invalidateQueries({ queryKey: ['application-distinct-values'] });
     },
   });
 }

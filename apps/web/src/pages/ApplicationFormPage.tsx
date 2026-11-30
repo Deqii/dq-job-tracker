@@ -3,8 +3,14 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { CompanyCombobox } from '../components/CompanyCombobox';
 import { Spinner } from '../components/Spinner';
+import { SuggestionCombobox } from '../components/SuggestionCombobox';
 import { TagInput } from '../components/TagInput';
-import { useApplication, useCreateApplication, useUpdateApplication } from '../hooks/useApplications';
+import {
+  useApplication,
+  useCreateApplication,
+  useDistinctValues,
+  useUpdateApplication,
+} from '../hooks/useApplications';
 import { useCompanies, useCreateCompany } from '../hooks/useCompanies';
 import { getErrorMessage } from '../lib/api';
 import { STATUS_LABELS, STATUS_ORDER, toISODateInput } from '../lib/utils';
@@ -142,6 +148,7 @@ export function ApplicationFormPage() {
   const location = useLocation();
   const presetCompanyId = (location.state as { companyId?: string } | null)?.companyId;
   const { data: companies = [], isError: companiesError } = useCompanies();
+  const { data: distinctValues } = useDistinctValues();
   const createApplication = useCreateApplication();
   const updateApplication = useUpdateApplication();
   const createCompany = useCreateCompany();
@@ -269,6 +276,9 @@ export function ApplicationFormPage() {
   const descOk = values.jobDescription.trim().length >= 10 && values.jobDescription.length <= 200_000;
   const ready = validation.success && roleOk && descOk;
   const busy = submitting;
+
+  const roleSuggestions = distinctValues?.roleTitles ?? [];
+  const locationSuggestions = distinctValues?.locations ?? [];
 
   const doneCount = (roleOk ? 1 : 0) + (descOk ? 1 : 0);
   const pct = doneCount * 50;
@@ -437,17 +447,17 @@ export function ApplicationFormPage() {
                   <span>Role title</span>
                   <RequirementBadge ok={roleOk} />
                 </span>
-                <span className="field" style={fieldBoxStyle}>
-                  <input
-                    id="roleTitle"
-                    type="text"
-                    value={values.roleTitle}
-                    onChange={(event) => setField('roleTitle', event.target.value)}
-                    placeholder="e.g. Senior Software Engineer"
-                    style={inputStyle}
-                  />
-                </span>
-                <InlineErrorText message={errors.roleTitle} />
+                <SuggestionCombobox
+                  id="roleTitle"
+                  name="roleTitle"
+                  label="Role title"
+                  value={values.roleTitle}
+                  onChange={(next) => setField('roleTitle', next)}
+                  suggestions={roleSuggestions}
+                  placeholder="e.g. Senior Software Engineer"
+                  errorMessage={errors.roleTitle}
+                  disabled={busy}
+                />
               </label>
 
               <label style={fieldLabelStyle}>
@@ -508,16 +518,17 @@ export function ApplicationFormPage() {
                 </label>
                 <label style={fieldLabelStyle}>
                   <span style={labelTextStyle}>Location</span>
-                  <span className="field" style={fieldBoxStyle}>
-                    <input
-                      type="text"
-                      value={values.location ?? ''}
-                      onChange={(event) => setField('location', event.target.value)}
-                      placeholder="e.g. Jakarta"
-                      style={inputStyle}
-                    />
-                  </span>
-                  <InlineErrorText message={errors.location} />
+                  <SuggestionCombobox
+                    id="location"
+                    name="location"
+                    label="Location"
+                    value={values.location ?? ''}
+                    onChange={(next) => setField('location', next)}
+                    suggestions={locationSuggestions}
+                    placeholder="e.g. Jakarta"
+                    errorMessage={errors.location}
+                    disabled={busy}
+                  />
                 </label>
                 <label style={fieldLabelStyle}>
                   <span style={labelTextStyle}>Salary range</span>
