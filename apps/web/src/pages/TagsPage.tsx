@@ -1,12 +1,10 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { FormEvent } from 'react';
 
 import { ErrorMessage, InlineError } from '../components/ErrorMessage';
 import { EmptyState } from '../components/EmptyState';
 import { IconPlus, IconTag } from '../components/Icons';
-import { PageHeader } from '../components/PageHeader';
 import { Spinner } from '../components/Spinner';
-import { coloredTagClass } from '../lib/utils';
 import { useTags, useCreateTag } from '../hooks/useTags';
 import { getErrorMessage } from '../lib/api';
 import { tagSchema } from '../schemas';
@@ -40,24 +38,31 @@ export function TagsPage() {
 
   return (
     <div>
-      <PageHeader title="Tags" subtitle="Custom labels you can attach to any application" />
+      <header className="jt-tags-header" style={{ padding: '22px 0 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <h1 className="jt-tags-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '48px', lineHeight: 1.02, letterSpacing: '-0.035em' }}>Tags</h1>
+        <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '56ch' }}>Custom labels you can attach to any application</p>
+      </header>
 
-      <form onSubmit={(event) => void handleSubmit(event)} className="card mb-6 max-w-xl space-y-3 p-5">
-        <label htmlFor="tagName" className="label">
-          New tag
-        </label>
-        <div className="flex gap-2">
-          <input
-            id="tagName"
-            className="input"
-            value={name}
-            onChange={(event) => {
-              setName(event.target.value);
-              setFieldError('');
-            }}
-            placeholder="e.g. referral"
-          />
-          <button type="submit" className="btn btn-primary btn-md shrink-0" disabled={createTag.isPending}>
+      <form
+        onSubmit={(event) => void handleSubmit(event)}
+        className="jt-tags-form"
+        style={{ maxWidth: '720px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: '12px' }}
+      >
+        <label htmlFor="tag-name" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink2)' }}>New tag</label>
+        <div className="jt-tags-form-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+          <label className="field" style={{ flex: '1 1 240px', minWidth: 0, height: '50px', display: 'flex', alignItems: 'center', padding: '0 16px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '16px' }}>
+            <input
+              id="tag-name"
+              value={name}
+              onChange={(event) => {
+                setName(event.target.value);
+                setFieldError('');
+              }}
+              placeholder="e.g. referral"
+              style={{ width: '100%', height: '100%', background: 'transparent', border: 0, fontSize: '15px', color: 'var(--ink)' }}
+            />
+          </label>
+          <button type="submit" className="hard" disabled={createTag.isPending} style={{ '--sh': 'var(--marker)', flex: '0 0 auto', height: '50px', padding: '0 22px', borderRadius: '999px', border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', boxShadow: '4px 4px 0 var(--sh)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' } as CSSProperties}>
             {createTag.isPending ? <Spinner className="h-4 w-4" /> : <IconPlus className="h-4 w-4" />}
             Add tag
           </button>
@@ -67,25 +72,24 @@ export function TagsPage() {
       </form>
 
       {isLoading ? (
-        <p className="py-10 text-center text-sm text-slate-500">Loading tags…</p>
+        <p style={{ padding: '32px 0', textAlign: 'center', fontSize: '15px', color: 'var(--ink2)' }}>Loading tags…</p>
       ) : null}
       {!isLoading && isError ? <ErrorMessage message={getErrorMessage(error)} /> : null}
 
       {!isLoading && !isError && sorted.length === 0 ? (
-        <EmptyState
-          icon={<IconTag className="h-10 w-10" />}
-          title="No tags yet"
-          description="Tags like “referral” or “priority” make filtering your search easy. Create the first one above."
-        />
+        <div style={{ marginTop: '24px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '10px' }}>
+          <EmptyState
+            icon={<IconTag className="h-10 w-10" />}
+            title="No tags yet"
+            description="Tags like “referral” or “priority” make filtering your search easy. Create the first one above."
+          />
+        </div>
       ) : null}
 
       {!isLoading && !isError && sorted.length > 0 ? (
-        <ul className="flex flex-wrap gap-2">
+        <ul className="jt-tags-list" style={{ listStyle: 'none', margin: '24px 0 0', padding: 0, display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           {sorted.map((tag) => (
-            <li
-              key={tag.id}
-              className={`inline-flex items-center rounded-md px-2.5 py-1 text-sm font-medium ${coloredTagClass(tag.name)}`}
-            >
+            <li key={tag.id} style={{ display: 'inline-flex', alignItems: 'center', height: '36px', padding: '0 14px', border: '2px solid var(--ink)', borderRadius: '999px', background: 'var(--paper)', fontSize: '14px', fontWeight: 700 }}>
               #{tag.name}
             </li>
           ))}

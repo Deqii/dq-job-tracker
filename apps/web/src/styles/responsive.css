@@ -65,4 +65,30 @@
   .jt-form-bar { flex-direction: column !important; align-items: stretch !important; bottom: 8px !important; padding: 14px 16px !important; }
   .jt-form-bar > div { width: 100%; }
   .jt-form-bar > div:last-child > * { flex: 1 1 auto; justify-content: center; }
+
+  .jt-companies-header { padding: 14px 0 12px !important; gap: 12px !important; }
+  .jt-companies-titlebar { flex-direction: column !important; align-items: stretch !important; }
+  .jt-companies-h1 { font-size: 30px !important; line-height: 1.05 !important; }
+  .jt-companies-actions { width: 100%; }
+  .jt-companies-actions > * { flex: 1 1 auto; justify-content: center; }
+  .jt-companies-search { flex: 1 1 100% !important; max-width: none !important; }
+  .jt-companies-grid { grid-template-columns: 1fr !important; }
+  .jt-companies-detail-hero { padding: 22px 18px 24px !important; border-radius: 24px !important; }
+  .jt-companies-detail-head { flex-direction: column !important; }
+  .jt-companies-detail-h1 { font-size: 30px !important; line-height: 1.06 !important; overflow-wrap: anywhere; }
+  .jt-companies-detail-actions { width: 100%; }
+  .jt-companies-detail-actions > * { flex: 1 1 auto; justify-content: center; }
+  .jt-companies-notes { overflow-wrap: anywhere; }
+  .jt-companies-apps > li > a { flex-direction: column !important; align-items: flex-start !important; }
+  .jt-companies-apps > li > a > div { flex: 1 1 auto !important; width: 100%; padding-right: 0 !important; border-right: 0 !important; }
+  .jt-companies-form-h1, .jt-tags-h1 { font-size: 30px !important; line-height: 1.06 !important; overflow-wrap: anywhere; }
+  .jt-companies-form-card { padding: 22px 18px 26px !important; border-radius: 24px !important; }
+  .jt-companies-form-grid { grid-template-columns: 1fr !important; }
+  .jt-companies-form-footer { flex-direction: column !important; align-items: stretch !important; }
+  .jt-companies-form-footer > * { justify-content: center; }
+  .jt-tags-header { padding: 14px 0 12px !important; gap: 8px !important; }
+  .jt-tags-form { padding: 20px 18px 22px !important; }
+  .jt-tags-form-row { flex-direction: column !important; align-items: stretch !important; }
+  .jt-tags-form-row > * { width: 100% !important; }
+  .jt-tags-list > li { max-width: 100%; overflow-wrap: anywhere; }
 }

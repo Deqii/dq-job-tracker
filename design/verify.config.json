@@ -37,6 +37,14 @@
     { "name": "dashboard-m", "path": "/dashboard", "waitFor": "main >> text=PERSIB Tech", "expectAnimations": ["pop", "grow-x", "fade-in", "ping"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
     { "name": "applications-m", "path": "/applications", "waitFor": "main >> text=PT Deptech Digital Indonesia", "expectAnimations": ["pop", "drop-in-card", "ping"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
     { "name": "detail-m", "path": "/applications/8f14e45f-ceea-4672-9a4c-0a4b2e9c1d11", "waitFor": "main h1:has-text(\"Fullstack Programmer\")", "expectAnimations": ["pop", "drop-in-row", "ping"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
-    { "name": "form-m", "path": "/applications/new", "waitFor": "main >> text=#linkedin", "expectAnimations": ["pop"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } }
+    { "name": "form-m", "path": "/applications/new", "waitFor": "main >> text=#linkedin", "expectAnimations": ["pop"], "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "companies", "path": "/companies", "waitFor": "main >> text=PERSIB Tech", "checkOverflow": true },
+    { "name": "company-detail", "path": "/companies/c0000000-0000-4000-8000-000000000009", "waitFor": "main h1:has-text(\"PT Deptech Digital Indonesia\")", "checkOverflow": true },
+    { "name": "company-form", "path": "/companies/new", "waitFor": "main >> text=New company", "checkOverflow": true },
+    { "name": "tags", "path": "/tags", "waitFor": "main >> text=#linkedin", "checkOverflow": true },
+    { "name": "companies-m", "path": "/companies", "waitFor": "main >> text=PERSIB Tech", "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "company-detail-m", "path": "/companies/c0000000-0000-4000-8000-000000000009", "waitFor": "main h1:has-text(\"PT Deptech Digital Indonesia\")", "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "company-form-m", "path": "/companies/new", "waitFor": "main >> text=New company", "checkOverflow": true, "viewport": { "width": 390, "height": 844 } },
+    { "name": "tags-m", "path": "/tags", "waitFor": "main >> text=#linkedin", "checkOverflow": true, "viewport": { "width": 390, "height": 844 } }
   ]
 }
