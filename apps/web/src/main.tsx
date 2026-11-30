@@ -9,6 +9,7 @@ import { AuthProvider } from './hooks/AuthProvider';
 import './index.css';
 import '../../../design/design.css';
 import './styles/responsive.css';
+import './styles/autofill.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {
