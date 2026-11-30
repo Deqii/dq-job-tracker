@@ -22,6 +22,11 @@ export interface StatusHistoryDto {
   changedAt: Date;
 }
 
+export interface DistinctValuesDto {
+  roleTitles: string[];
+  locations: string[];
+}
+
 export interface ApplicationDto {
   id: string;
   userId: string;
@@ -236,6 +241,43 @@ export async function changeStatus(
     include: applicationDetailInclude,
   });
   return toDto(refreshed);
+}
+
+// Per-user autocomplete suggestions for the application form. Each list is the
+// distinct set of values the caller has already used, never another user's.
+export async function getDistinctRoleAndLocation(userId: string): Promise<DistinctValuesDto> {
+  const [roleRows, locationRows] = await Promise.all([
+    prisma.application.groupBy({
+      by: ['roleTitle'],
+      where: { userId, roleTitle: { not: '' } },
+    }),
+    prisma.application.groupBy({
+      by: ['location'],
+      where: { userId, NOT: [{ location: null }, { location: '' }] },
+    }),
+  ]);
+
+  return {
+    roleTitles: uniqueNonEmpty(roleRows.map((row) => row.roleTitle)),
+    locations: uniqueNonEmpty(locationRows.map((row) => row.location)),
+  };
+}
+
+function uniqueNonEmpty(values: Array<string | null>): string[] {
+  const seen = new Set<string>();
+  const result: string[] = [];
+  for (const value of values) {
+    if (value === null) continue;
+    const trimmed = value.trim();
+    if (trimmed === '') continue;
+    // Dedupe case-insensitively ("Remote" and "remote" are the same suggestion)
+    // while keeping the first-seen casing.
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push(trimmed);
+  }
+  return result.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
 }
 
 export function buildWhereClause(

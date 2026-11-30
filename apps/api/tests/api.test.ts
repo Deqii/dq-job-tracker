@@ -22,6 +22,7 @@ vi.mock('../src/services/application.service', () => ({
   updateApplication: vi.fn(),
   deleteApplication: vi.fn(),
   changeStatus: vi.fn(),
+  getDistinctRoleAndLocation: vi.fn(),
   buildWhereClause: vi.fn(),
   toDto: vi.fn(),
   applicationInclude: {},
@@ -47,6 +48,7 @@ import {
   createApplication,
   deleteApplication,
   getApplication,
+  getDistinctRoleAndLocation,
   listApplications,
   updateApplication,
 } from '../src/services/application.service';
@@ -267,6 +269,21 @@ describe('application routes', () => {
     vi.mocked(deleteApplication).mockResolvedValue(undefined);
     const res = await api.delete('/api/applications/app-1').set(authHeader);
     expect(res.status).toBe(204);
+  });
+
+  it('returns distinct role titles and locations without treating the path as an id', async () => {
+    vi.mocked(getDistinctRoleAndLocation).mockResolvedValue({
+      roleTitles: ['Engineer', 'Designer'],
+      locations: ['Remote', 'Berlin'],
+    });
+    const res = await api.get('/api/applications/distinct-values').set(authHeader);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({
+      roleTitles: ['Engineer', 'Designer'],
+      locations: ['Remote', 'Berlin'],
+    });
+    expect(vi.mocked(getDistinctRoleAndLocation)).toHaveBeenCalledWith(USER_ID);
+    expect(vi.mocked(getApplication)).not.toHaveBeenCalled();
   });
 
   it('exports an .xlsx with the active filters (export is not treated as an id)', async () => {

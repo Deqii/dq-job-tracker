@@ -106,6 +106,7 @@ The tool is scoped for single-user personal use — there are no social, sharing
 | `/api/companies`               | GET, POST          | List/create companies                                                                                      |
 | `/api/companies/:id`           | PATCH, DELETE      | Update/delete a company                                                                                    |
 | `/api/applications`            | GET, POST          | List/create applications                                                                                   |
+| `/api/applications/distinct-values` | GET           | Distinct role titles and locations the caller has used, for form autocomplete                              |
 | `/api/applications/:id`        | GET, PATCH, DELETE | Read/update/delete an application                                                                          |
 | `/api/applications/:id/status` | POST               | Log a status change                                                                                        |
 | `/api/tags`                    | GET, POST          | List/create tags                                                                                           |
@@ -119,6 +120,8 @@ The tool is scoped for single-user personal use — there are no social, sharing
 - `followUps` — `{ count, items }` for applications still in `APPLIED` status whose `appliedAt` is at least `FOLLOW_UP_AFTER_DAYS` (14) days in the past. Each item is `{ id, roleTitle, companyName, appliedAt, daysWaiting }`; items are longest-waiting first (then by id) and capped at 5, while `count` is the full matching total.
 
 `PATCH /api/applications/:id` does not accept `jobDescription` — the stored snapshot is immutable. When a `tags` array is sent it is a full replacement: the application's existing tag links are deleted and the supplied set is written instead.
+
+`GET /api/applications/distinct-values` returns `{ roleTitles, locations }` — the distinct, non-empty `roleTitle` and `location` values the authenticated user has recorded, scoped to that user, for application-form autocomplete.
 
 ## 6. Database Schema
 

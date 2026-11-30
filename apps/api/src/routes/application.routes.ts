@@ -4,6 +4,7 @@ import { asyncHandler } from '../lib/errors';
 import { requireAuth } from '../middleware/auth';
 import {
   applicationCreateSchema,
+  applicationDistinctValuesQuerySchema,
   applicationFiltersSchema,
   applicationUpdateSchema,
   statusChangeSchema,
@@ -15,6 +16,7 @@ import {
   createApplication,
   deleteApplication,
   getApplication,
+  getDistinctRoleAndLocation,
   listApplications,
   updateApplication,
 } from '../services/application.service';
@@ -31,6 +33,17 @@ applicationRouter.get(
     const filters = validateQuery(applicationFiltersSchema, req.query);
     const applications = await listApplications(req.userId!, filters);
     await writeApplicationsWorkbook(applications, res);
+  }),
+);
+
+// NOTE: /distinct-values must be registered before /:id so the path is not
+// treated as an application id.
+applicationRouter.get(
+  '/distinct-values',
+  asyncHandler(async (req, res) => {
+    validateQuery(applicationDistinctValuesQuerySchema, req.query);
+    const values = await getDistinctRoleAndLocation(req.userId!);
+    res.json(values);
   }),
 );
 

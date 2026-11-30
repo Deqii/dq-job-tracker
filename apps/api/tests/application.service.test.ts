@@ -8,6 +8,7 @@ const applicationFindFirst = vi.hoisted(() => vi.fn());
 const applicationFindFirstOrThrow = vi.hoisted(() => vi.fn());
 const applicationUpdate = vi.hoisted(() => vi.fn());
 const applicationDelete = vi.hoisted(() => vi.fn());
+const applicationGroupBy = vi.hoisted(() => vi.fn());
 const applicationTagCreateMany = vi.fn();
 const applicationTagFindMany = vi.fn();
 const statusHistoryCreate = vi.hoisted(() => vi.fn());
@@ -68,12 +69,19 @@ vi.mock('../src/lib/prisma', () => ({
       create: applicationCreate,
       update: applicationUpdate,
       delete: applicationDelete,
+      groupBy: applicationGroupBy,
     },
     statusHistory: { create: statusHistoryCreate },
   },
 }));
 
-import { changeStatus, createApplication, listApplications, updateApplication } from '../src/services/application.service';
+import {
+  changeStatus,
+  createApplication,
+  getDistinctRoleAndLocation,
+  listApplications,
+  updateApplication,
+} from '../src/services/application.service';
 import type { ApplicationCreateInput } from '../src/schemas';
 
 const USER_ID = 'user-1';
@@ -492,5 +500,76 @@ describe('changeStatus', () => {
     expect(statusHistoryCreate).not.toHaveBeenCalled();
     expect(applicationUpdate).not.toHaveBeenCalled();
     expect(transaction).not.toHaveBeenCalled();
+  });
+});
+
+describe('getDistinctRoleAndLocation', () => {
+  const roleRows: Array<{ roleTitle: string }> = [];
+  const locationRows: Array<{ location: string | null }> = [];
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    roleRows.length = 0;
+    locationRows.length = 0;
+    applicationGroupBy.mockImplementation(async (args: { by: string[] }) => {
+      return args.by[0] === 'roleTitle' ? [...roleRows] : [...locationRows];
+    });
+  });
+
+  it('scopes both lookups to the calling user', async () => {
+    await getDistinctRoleAndLocation(USER_ID);
+
+    expect(applicationGroupBy).toHaveBeenCalledTimes(2);
+    for (const call of applicationGroupBy.mock.calls) {
+      const args = call[0] as { where: { userId: string } };
+      expect(args.where.userId).toBe(USER_ID);
+    }
+  });
+
+  it('deduplicates role titles and locations case-insensitively', async () => {
+    roleRows.push(
+      { roleTitle: 'Engineer' },
+      { roleTitle: 'Designer' },
+      { roleTitle: 'Engineer' },
+      { roleTitle: 'engineer' },
+    );
+    locationRows.push(
+      { location: 'Remote' },
+      { location: 'Berlin' },
+      { location: 'Remote' },
+      { location: 'remote' },
+    );
+
+    const result = await getDistinctRoleAndLocation(USER_ID);
+
+    expect(result.roleTitles).toEqual(['Designer', 'Engineer']);
+    expect(result.locations).toEqual(['Berlin', 'Remote']);
+  });
+
+  it('drops null and blank locations and blank role titles', async () => {
+    roleRows.push({ roleTitle: 'Engineer' }, { roleTitle: '' });
+    locationRows.push({ location: 'Remote' }, { location: null }, { location: '   ' });
+
+    const result = await getDistinctRoleAndLocation(USER_ID);
+
+    expect(result.roleTitles).toEqual(['Engineer']);
+    expect(result.locations).toEqual(['Remote']);
+  });
+
+  it('excludes null locations and blank values in the database query itself', async () => {
+    await getDistinctRoleAndLocation(USER_ID);
+
+    const roleCall = applicationGroupBy.mock.calls.find(
+      (call) => (call[0] as { by: string[] }).by[0] === 'roleTitle',
+    );
+    const locationCall = applicationGroupBy.mock.calls.find(
+      (call) => (call[0] as { by: string[] }).by[0] === 'location',
+    );
+
+    expect((roleCall?.[0] as { where: Record<string, unknown> }).where.roleTitle).toEqual({ not: '' });
+    expect((locationCall?.[0] as { where: Record<string, unknown> }).where.NOT).toEqual([
+      { location: null },
+      { location: '' },
+    ]);
   });
 });

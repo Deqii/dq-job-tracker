@@ -97,6 +97,9 @@ export const applicationFiltersSchema = z.object({
 });
 export type ApplicationFilters = z.infer<typeof applicationFiltersSchema>;
 
+export const applicationDistinctValuesQuerySchema = z.object({});
+export type ApplicationDistinctValuesQuery = z.infer<typeof applicationDistinctValuesQuerySchema>;
+
 export function validateBody<O, I>(schema: z.ZodType<O, z.ZodTypeDef, I>, body: unknown): O {
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
