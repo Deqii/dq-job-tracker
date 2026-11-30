@@ -1,10 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { FormEvent } from 'react';
 
 import { ErrorMessage, InlineError } from '../components/ErrorMessage';
-import { IconArrowLeft } from '../components/Icons';
-import { PageHeader } from '../components/PageHeader';
 import { PageLoader, Spinner } from '../components/Spinner';
 import { useCompanies, useCreateCompany, useUpdateCompany } from '../hooks/useCompanies';
 import { getErrorMessage } from '../lib/api';
@@ -14,6 +12,39 @@ import type { CompanyValues } from '../schemas';
 
 function blank(): CompanyValues {
   return { name: '', website: '', industry: '', notes: '' };
+}
+
+const fieldBoxStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  height: '50px',
+  padding: '0 16px',
+  background: 'var(--card)',
+  border: '2px solid var(--ink)',
+  borderRadius: '16px',
+};
+
+const inputStyle: CSSProperties = {
+  width: '100%',
+  height: '100%',
+  background: 'transparent',
+  border: 0,
+  fontSize: '15px',
+  color: 'var(--ink)',
+};
+
+const fieldLabelStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 };
+const labelTextStyle: CSSProperties = { fontSize: '14px', fontWeight: 700, color: 'var(--ink2)' };
+
+function BackLink({ to, label }: { to: string; label: string }) {
+  return (
+    <Link className="back" to={to} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', height: '44px', padding: '0 20px 0 16px', borderRadius: '22px', border: '2px solid var(--ink)', background: 'var(--card)', fontWeight: 700, fontSize: '14px' }}>
+      <span className="arr" style={{ display: 'flex' }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg>
+      </span>
+      <span>{label}</span>
+    </Link>
+  );
 }
 
 export function CompanyFormPage() {
@@ -85,14 +116,8 @@ export function CompanyFormPage() {
   if (isEdit && isLoading) return <PageLoader label="Loading company…" />;
   if (isEdit && (isError || !editingCompany)) {
     return (
-      <div>
-        <Link
-          to="/companies"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800"
-        >
-          <IconArrowLeft className="h-4 w-4" />
-          Back to companies
-        </Link>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <BackLink to="/companies" label="Back to companies" />
         <ErrorMessage message="This company could not be found." />
       </div>
     );
@@ -100,88 +125,90 @@ export function CompanyFormPage() {
 
   return (
     <div>
-      <Link
-        to={isEdit && id ? `/companies/${id}` : '/companies'}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-800"
+      <header style={{ padding: '22px 0 20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 16px' }}>
+        <BackLink to={isEdit && id ? `/companies/${id}` : '/companies'} label={isEdit ? 'Back to company' : 'Back to companies'} />
+      </header>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <h1 className="jt-companies-form-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '48px', lineHeight: 1.02, letterSpacing: '-0.035em', textWrap: 'balance' }}>
+          {isEdit ? 'Edit company' : 'New company'}
+        </h1>
+        <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '56ch' }}>
+          Keep basic details about the companies you’re targeting.
+        </p>
+      </div>
+
+      <form
+        onSubmit={(event) => void handleSubmit(event)}
+        noValidate
+        className="jt-companies-form-card"
+        style={{ marginTop: '28px', maxWidth: '720px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '30px 32px 34px', display: 'flex', flexDirection: 'column', gap: '24px' }}
       >
-        <IconArrowLeft className="h-4 w-4" />
-        {isEdit ? 'Back to company' : 'Back to companies'}
-      </Link>
-
-      <PageHeader
-        title={isEdit ? `Edit ${editingCompany?.name ?? 'company'}` : 'Add a company'}
-        subtitle="Keep basic details about the companies you’re targeting."
-      />
-
-      <form onSubmit={(event) => void handleSubmit(event)} className="card max-w-2xl space-y-4 p-5 sm:p-6" noValidate>
-        <div>
-          <label htmlFor="name" className="label">
-            Company name <span className="text-rose-500">*</span>
-          </label>
-          <input
-            id="name"
-            className="input"
-            value={values.name}
-            onChange={(event) => setField('name', event.target.value)}
-            placeholder="e.g. Acme Corporation"
-          />
+        <label style={fieldLabelStyle}>
+          <span style={labelTextStyle}>Company name <span style={{ color: 'var(--crit)' }}>*</span></span>
+          <span className="field" style={fieldBoxStyle}>
+            <input
+              id="name"
+              value={values.name}
+              onChange={(event) => setField('name', event.target.value)}
+              placeholder="e.g. Acme Corporation"
+              style={inputStyle}
+            />
+          </span>
           {errors.name ? <InlineError message={errors.name} /> : null}
-        </div>
+        </label>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor="website" className="label">
-              Website
-            </label>
-            <input
-              id="website"
-              type="url"
-              className="input"
-              value={values.website ?? ''}
-              onChange={(event) => setField('website', event.target.value)}
-              placeholder="https://acme.example.com"
-            />
+        <div className="jt-companies-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '18px 20px' }}>
+          <label style={fieldLabelStyle}>
+            <span style={labelTextStyle}>Website</span>
+            <span className="field" style={fieldBoxStyle}>
+              <input
+                id="website"
+                type="url"
+                value={values.website ?? ''}
+                onChange={(event) => setField('website', event.target.value)}
+                placeholder="https://acme.example.com"
+                style={inputStyle}
+              />
+            </span>
             {errors.website ? <InlineError message={errors.website} /> : null}
-          </div>
-          <div>
-            <label htmlFor="industry" className="label">
-              Industry
-            </label>
-            <input
-              id="industry"
-              className="input"
-              value={values.industry ?? ''}
-              onChange={(event) => setField('industry', event.target.value)}
-              placeholder="e.g. Fintech"
-            />
+          </label>
+          <label style={fieldLabelStyle}>
+            <span style={labelTextStyle}>Industry</span>
+            <span className="field" style={fieldBoxStyle}>
+              <input
+                id="industry"
+                value={values.industry ?? ''}
+                onChange={(event) => setField('industry', event.target.value)}
+                placeholder="e.g. Fintech"
+                style={inputStyle}
+              />
+            </span>
             {errors.industry ? <InlineError message={errors.industry} /> : null}
-          </div>
+          </label>
         </div>
 
-        <div>
-          <label htmlFor="notes" className="label">
-            Notes
-          </label>
-          <textarea
-            id="notes"
-            className="input min-h-[110px] resize-y"
-            value={values.notes ?? ''}
-            onChange={(event) => setField('notes', event.target.value)}
-            placeholder="Contacts, hiring process quirks, anything you want to remember…"
-          />
+        <label style={fieldLabelStyle}>
+          <span style={labelTextStyle}>Notes</span>
+          <span className="field" style={{ display: 'flex', padding: '14px 16px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '18px' }}>
+            <textarea
+              id="notes"
+              value={values.notes ?? ''}
+              onChange={(event) => setField('notes', event.target.value)}
+              placeholder="Contacts, hiring process quirks, anything you want to remember…"
+              style={{ width: '100%', minHeight: '120px', resize: 'vertical', background: 'transparent', border: 0, fontSize: '15px', lineHeight: 1.6, color: 'var(--ink)' }}
+            />
+          </span>
           {errors.notes ? <InlineError message={errors.notes} /> : null}
-        </div>
+        </label>
 
         <ErrorMessage message={formError} />
 
-        <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
-          <Link
-            to={isEdit && id ? `/companies/${id}` : '/companies'}
-            className="btn btn-secondary btn-md"
-          >
+        <div className="jt-companies-form-footer" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '12px', paddingTop: '20px', borderTop: '2px dashed var(--line)' }}>
+          <Link className="hard" to={isEdit && id ? `/companies/${id}` : '/companies'} style={{ height: '46px', padding: '0 22px', borderRadius: '23px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', fontWeight: 700, display: 'flex', alignItems: 'center' }}>
             Cancel
           </Link>
-          <button type="submit" className="btn btn-primary btn-md" disabled={submitting}>
+          <button type="submit" className="hard" disabled={submitting} style={{ '--sh': 'var(--marker)', height: '46px', padding: '0 26px', borderRadius: '23px', border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', boxShadow: '4px 4px 0 var(--sh)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px' } as CSSProperties}>
             {submitting ? <Spinner className="h-4 w-4" /> : null}
             {isEdit ? 'Save changes' : 'Add company'}
           </button>

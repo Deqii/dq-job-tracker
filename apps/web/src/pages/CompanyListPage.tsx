@@ -1,15 +1,38 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { IconBuilding, IconClose, IconEdit, IconExternalLink, IconPlus, IconSearch, IconTrash } from '../components/Icons';
-import { PageHeader } from '../components/PageHeader';
 import { PageLoader } from '../components/Spinner';
 import { useCompanies, useDeleteCompany } from '../hooks/useCompanies';
 import { getErrorMessage } from '../lib/api';
 import { formatDate } from '../lib/utils';
+
+const cardSurface: CSSProperties = {
+  background: 'var(--card)',
+  border: '2px solid var(--ink)',
+  borderRadius: '18px',
+  boxShadow: '3px 3px 0 var(--ink)',
+  padding: '18px 20px',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '12px',
+};
+
+const iconButtonStyle: CSSProperties = {
+  width: '38px',
+  height: '38px',
+  borderRadius: '11px',
+  border: '2px solid var(--ink)',
+  background: 'var(--card)',
+  boxShadow: '1px 1px 0 var(--ink)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: 'var(--ink)',
+};
 
 export function CompanyListPage() {
   const { data: companies = [], isLoading, isError, error } = useCompanies();
@@ -26,46 +49,34 @@ export function CompanyListPage() {
     ? sorted.filter((company) => company.name.toLowerCase().includes(trimmedQuery.toLowerCase()))
     : sorted;
 
+  const subtitle = isSearching
+    ? `${filtered.length} of ${companies.length} companies`
+    : `${companies.length} ${companies.length === 1 ? 'company' : 'companies'} tracked`;
+
   return (
     <div>
-      <PageHeader
-        title="Companies"
-        subtitle={
-          isSearching
-            ? `${filtered.length} of ${companies.length} companies`
-            : `${companies.length} ${companies.length === 1 ? 'company' : 'companies'} tracked`
-        }
-        actions={
-          <Link to="/companies/new" className="btn btn-primary btn-md">
-            <IconPlus className="h-4 w-4" />
-            New company
-          </Link>
-        }
-      />
-
-      {isLoading ? <PageLoader label="Loading companies…" /> : null}
-      {!isLoading && isError ? <ErrorMessage message={getErrorMessage(error)} /> : null}
-
-      {!isLoading && !isError && companies.length === 0 ? (
-        <EmptyState
-          icon={<IconBuilding className="h-10 w-10" />}
-          title="No companies yet"
-          description="Add the companies you’ve applied to, or create one on the fly while logging an application."
-          action={
-            <Link to="/companies/new" className="btn btn-primary btn-md">
+      <header className="jt-companies-header" style={{ padding: '22px 0 20px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <div className="jt-companies-titlebar" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px 24px' }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 18px' }}>
+              <h1 className="jt-companies-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '48px', lineHeight: 1, letterSpacing: '-0.035em' }}>Companies</h1>
+              <span className="sticker" style={{ '--r': '-5deg', '--d': '0ms', padding: '5px 14px', border: '2px solid var(--ink)', borderRadius: '999px', background: 'var(--marker)', boxShadow: '3px 3px 0 var(--ink)', fontSize: '14px', fontWeight: 800, whiteSpace: 'nowrap' } as CSSProperties}>{companies.length} total</span>
+            </div>
+            <p style={{ margin: '12px 0 0', fontSize: '17px', lineHeight: 1.5, color: 'var(--ink2)' }}>{subtitle}</p>
+          </div>
+          <div className="jt-companies-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+            <Link className="hard" to="/companies/new" style={{ '--sh': 'var(--marker)', height: '48px', padding: '0 22px', borderRadius: '24px', border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', boxShadow: '4px 4px 0 var(--sh)', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' } as CSSProperties}>
               <IconPlus className="h-4 w-4" />
-              Add a company
+              <span>New company</span>
             </Link>
-          }
-        />
-      ) : null}
+          </div>
+        </div>
 
-      {!isLoading && !isError && companies.length > 0 ? (
-        <div className="card mb-6 p-4">
-          <div className="relative">
-            <IconSearch className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        {!isLoading && !isError && companies.length > 0 ? (
+          <label className="field jt-companies-search" style={{ flex: '1 1 280px', maxWidth: '520px', height: '48px', display: 'flex', alignItems: 'center', gap: '10px', padding: '0 18px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', color: 'var(--ink3)' }}>
+            <IconSearch className="h-4 w-4" />
             <input
-              className="input pl-9 pr-9"
+              type="text"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
@@ -73,95 +84,98 @@ export function CompanyListPage() {
               }}
               placeholder="Search companies..."
               aria-label="Search companies"
+              style={{ flex: '1 1 auto', minWidth: 0, height: '100%', background: 'transparent', border: 0, fontSize: '15px', color: 'var(--ink)' }}
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
                 aria-label="Clear search"
+                style={{ width: '30px', height: '30px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink3)' }}
               >
                 <IconClose className="h-4 w-4" />
               </button>
             ) : null}
-          </div>
+          </label>
+        ) : null}
+      </header>
+
+      {isLoading ? <PageLoader label="Loading companies…" /> : null}
+      {!isLoading && isError ? <ErrorMessage message={getErrorMessage(error)} /> : null}
+
+      {!isLoading && !isError && companies.length === 0 ? (
+        <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '10px' }}>
+          <EmptyState
+            icon={<IconBuilding className="h-10 w-10" />}
+            title="No companies yet"
+            description="Add the companies you’ve applied to, or create one on the fly while logging an application."
+            action={
+              <Link className="hard" to="/companies/new" style={{ '--sh': 'var(--marker)', height: '46px', padding: '0 20px', borderRadius: '23px', border: '2px solid var(--ink)', background: 'var(--ink)', color: 'var(--card)', boxShadow: '4px 4px 0 var(--sh)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px' } as CSSProperties}>
+                <IconPlus className="h-4 w-4" />
+                <span>Add a company</span>
+              </Link>
+            }
+          />
         </div>
       ) : null}
 
       {!isLoading && !isError && companies.length > 0 && filtered.length === 0 ? (
-        <EmptyState
-          icon={<IconBuilding className="h-10 w-10" />}
-          title={`No companies match "${trimmedQuery}"`}
-          action={
-            <button type="button" className="btn btn-secondary btn-md" onClick={() => setQuery('')}>
-              Clear
-            </button>
-          }
-        />
+        <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '10px' }}>
+          <EmptyState
+            icon={<IconBuilding className="h-10 w-10" />}
+            title={`No companies match "${trimmedQuery}"`}
+            action={
+              <button type="button" className="hard" onClick={() => setQuery('')} style={{ height: '46px', padding: '0 22px', borderRadius: '23px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', fontWeight: 700 }}>
+                Clear
+              </button>
+            }
+          />
+        </div>
       ) : null}
 
       {!isLoading && !isError && filtered.length > 0 ? (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((company) => (
-            <li key={company.id}>
-              <div className="card flex h-full flex-col p-5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <Link
-                      to={`/companies/${company.id}`}
-                      className="block truncate text-base font-semibold text-slate-900 hover:text-brand-700"
-                    >
-                      {company.name}
-                    </Link>
-                    {company.industry ? (
-                      <p className="mt-0.5 text-xs text-slate-500">{company.industry}</p>
-                    ) : null}
+        <ul className="jt-companies-grid" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '20px' }}>
+          {filtered.map((company, index) => {
+            const count = company.applicationCount ?? 0;
+            return (
+              <li key={company.id} style={{ minWidth: 0 }}>
+                <article className="card-b card-in" style={{ ...cardSurface, height: '100%', '--i': index } as CSSProperties}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+                    <div style={{ minWidth: 0 }}>
+                      <h3 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '18px', letterSpacing: '-0.015em', lineHeight: 1.2 }}>
+                        <Link className="lnk" to={`/companies/${company.id}`} style={{ overflowWrap: 'anywhere' }}>{company.name}</Link>
+                      </h3>
+                      {company.industry ? (
+                        <span style={{ display: 'inline-flex', marginTop: '8px', padding: '3px 11px', border: '1.5px solid var(--ink)', borderRadius: '999px', fontSize: '12.5px', fontWeight: 600 }}>{company.industry}</span>
+                      ) : null}
+                    </div>
+                    <span style={{ flex: '0 0 auto', padding: '3px 11px', border: '1.5px solid var(--ink)', borderRadius: '999px', background: 'var(--paper)', fontSize: '12.5px', fontWeight: 700, whiteSpace: 'nowrap' }}>{count} {count === 1 ? 'application' : 'applications'}</span>
                   </div>
-                  <span className="badge bg-slate-100 text-slate-600 ring-slate-200">
-                    {company.applicationCount ?? 0}{' '}
-                    {(company.applicationCount ?? 0) === 1 ? 'application' : 'applications'}
-                  </span>
-                </div>
-                {company.notes ? (
-                  <p className="mt-3 line-clamp-2 text-xs text-slate-500">{company.notes}</p>
-                ) : null}
-                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span className="text-xs text-slate-500">Added {formatDate(company.createdAt)}</span>
-                  <div className="flex gap-1">
-                    {company.website ? (
-                      <a
-                        href={company.website}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-600"
-                        aria-label={`Visit ${company.name} website`}
-                        title="Visit website"
-                      >
-                        <IconExternalLink className="h-4 w-4" />
-                      </a>
-                    ) : null}
-                    <Link
-                      to={`/companies/${company.id}/edit`}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-600"
-                      aria-label={`Edit ${company.name}`}
-                      title="Edit company"
-                    >
-                      <IconEdit className="h-4 w-4" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setPendingDelete(company.id)}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-600"
-                      aria-label={`Delete ${company.name}`}
-                      title="Delete company"
-                    >
-                      <IconTrash className="h-4 w-4" />
-                    </button>
+
+                  {company.notes ? (
+                    <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.5, color: 'var(--ink2)', overflowWrap: 'anywhere' }}>{company.notes}</p>
+                  ) : null}
+
+                  <div style={{ marginTop: 'auto', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px 12px', paddingTop: '12px', borderTop: '2px dashed var(--line)' }}>
+                    <span style={{ fontSize: '13px', color: 'var(--ink2)', fontVariantNumeric: 'tabular-nums' }}>Added {formatDate(company.createdAt)}</span>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      {company.website ? (
+                        <a className="hard" href={company.website} target="_blank" rel="noreferrer noopener" aria-label={`Visit ${company.name} website`} title="Visit website" style={iconButtonStyle}>
+                          <IconExternalLink className="h-4 w-4" />
+                        </a>
+                      ) : null}
+                      <Link className="hard" to={`/companies/${company.id}/edit`} aria-label={`Edit ${company.name}`} title="Edit company" style={iconButtonStyle}>
+                        <IconEdit className="h-4 w-4" />
+                      </Link>
+                      <button type="button" className="hard" onClick={() => setPendingDelete(company.id)} aria-label={`Delete ${company.name}`} title="Delete company" style={{ ...iconButtonStyle, '--sh': 'var(--crit)', color: 'var(--crit)', borderColor: 'var(--crit)', boxShadow: '1px 1px 0 var(--crit)' } as CSSProperties}>
+                        <IconTrash className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </div>
-            </li>
-          ))}
+                </article>
+              </li>
+            );
+          })}
         </ul>
       ) : null}
 
