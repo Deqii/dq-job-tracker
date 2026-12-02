@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { PageLoader } from '../components/Spinner';
+import { SectionHeading } from '../components/SectionHeading';
 import {
   useApplication,
   useDeleteApplication,
@@ -286,7 +287,14 @@ export function ApplicationDetailPage() {
         <div className="jt-detail-col-main" style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '12px' }}>
-              <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Update status</h2>
+              <SectionHeading
+                tone="marker"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 22V4"></path><path d="M4 4h13l-2 4 2 4H4"></path></svg>
+                }
+              >
+                Update status
+              </SectionHeading>
               <span style={{ fontSize: '13px', color: 'var(--ink3)' }}>Pick the next stage</span>
             </div>
             <div role="group" aria-label="Move to status" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -374,7 +382,14 @@ export function ApplicationDetailPage() {
 
           <section style={{ flex: '1 1 auto', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 26px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '4px 12px', marginBottom: '18px' }}>
-              <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Status history</h2>
+              <SectionHeading
+                tone="s1"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                }
+              >
+                Status history
+              </SectionHeading>
               <span style={{ fontSize: '13px', color: 'var(--ink3)' }}>Last change {lastEntry ? timeAgo(lastEntry.changedAt) : '—'}</span>
             </div>
             {history.length > 0 ? (
@@ -414,7 +429,14 @@ export function ApplicationDetailPage() {
         <div className="jt-detail-col-side" style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <section style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px 12px' }}>
-              <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Job description</h2>
+              <SectionHeading
+                tone="card"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6"></path><path d="M9 17h6"></path></svg>
+                }
+              >
+                Job description
+              </SectionHeading>
               <span className="sticker" style={{ '--r': '3deg', '--d': '200ms', padding: '3px 12px', border: '2px solid var(--ink)', borderRadius: '999px', background: 'var(--marker)', fontSize: '12.5px', fontWeight: 800, whiteSpace: 'nowrap' } as CSSProperties}>Original snapshot</span>
             </div>
             <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '56ch' }}>Stored verbatim on the day you applied. Never overwritten, even if the listing changed or was removed.</p>
@@ -425,7 +447,14 @@ export function ApplicationDetailPage() {
 
           <section style={{ flex: '1 1 auto', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '24px', boxShadow: '4px 4px 0 var(--ink)', padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div>
-              <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Notes</h2>
+              <SectionHeading
+                tone="marker"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+                }
+              >
+                Notes
+              </SectionHeading>
               <p style={{ margin: '6px 0 0', fontSize: '13.5px', lineHeight: 1.5, color: 'var(--ink2)' }}>Private to you. Whatever you want to recall before the next step.</p>
             </div>
             <label className="field jt-detail-notes" style={{ flex: '1 1 auto', minHeight: '150px', display: 'flex', flexDirection: 'column', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '16px', padding: '12px 16px' }}>
