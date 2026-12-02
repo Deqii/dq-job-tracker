@@ -6,6 +6,9 @@
  */
 
 @media (max-width: 599px) {
+  .auth-side {
+    display: none;
+  }
   .jt-shell-main {
     padding: 0 16px 40px !important;
     overflow-wrap: anywhere;

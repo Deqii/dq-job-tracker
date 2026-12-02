@@ -184,7 +184,16 @@ export function LoginPage() {
             <p className="auth-sub">Sign in to your job application tracker</p>
           </div>
 
-          <form className="auth-card" onSubmit={(event) => void handleSubmit(event)} noValidate>
+          <form className="auth-card" onSubmit={(event) => void handleSubmit(event)} noValidate style={{ position: 'relative' }}>
+            <span className="auth-deco" aria-hidden="true" style={{ right: '16px', top: '-18px', transform: 'rotate(8deg)' }}>
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 22L43 6 31 42 23 27z" style={{ fill: 'var(--marker)' }}></path><path d="M23 27L43 6"></path><path d="M23 27v11l6-8"></path></svg>
+            </span>
+            <span className="auth-deco auth-side" aria-hidden="true" style={{ left: '-64px', top: '84px', transform: 'rotate(-9deg)' }}>
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4" style={{ fill: 'var(--s1)' }}></rect><path d="M6 15l18 13 18-13"></path></svg>
+            </span>
+            <span className="auth-deco auth-side" aria-hidden="true" style={{ right: '-64px', bottom: '72px', transform: 'rotate(11deg)' }}>
+              <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M24 5l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" style={{ fill: 'var(--marker)' }}></path></svg>
+            </span>
             <label htmlFor="email" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <span style={{ fontWeight: 700, fontSize: 14 }}>Email</span>
               <div
