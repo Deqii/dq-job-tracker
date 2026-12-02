@@ -216,7 +216,8 @@ export function DashboardPage() {
         </Link>
       </header>
 
-      <section className="jt-dash-hero" style={{ marginTop: '4px', background: 'var(--marker)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '34px 36px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '28px 40px' }}>
+      <section className="jt-dash-hero" style={{ position: 'relative', marginTop: '4px', background: 'var(--marker)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '34px 36px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '28px 40px' }}>
+        <span aria-hidden="true" style={{ position: 'absolute', left: '36px', top: '22px', transform: 'rotate(-7deg)', width: '48px', height: '48px', borderRadius: '14px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 22L43 6 31 42 23 27z" style={{ fill: 'var(--marker)' }}></path><path d="M23 27L43 6"></path><path d="M23 27v11l6-8"></path></svg></span>
         <div className="jt-dash-hero-copy" style={{ flex: '1 1 520px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1 className="jt-dash-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '60px', lineHeight: 1, letterSpacing: '-0.035em', textWrap: 'balance' }}>{greetingFor(new Date())}, {displayName}.</h1>
           <p style={{ margin: 0, fontSize: '17px', lineHeight: 1.5, color: 'var(--ink2)', maxWidth: '40ch', textWrap: 'pretty' }}>
@@ -259,12 +260,18 @@ export function DashboardPage() {
 
       <section className="jt-dash-stats" aria-label="Key numbers" style={{ marginTop: '32px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '20px' }}>
         <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '20px', boxShadow: '4px 4px 0 var(--ink)', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Applications sent</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Applications sent</span>
+            <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', width: '30px', height: '30px', borderRadius: '9px', border: '2px solid var(--ink)', background: 'var(--s1)', color: '#fff' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+          </div>
           <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{Math.round(total * eased)}</span>
           <span style={{ fontSize: '13.5px', color: 'var(--ink3)' }}>{counts[ApplicationStatus.APPLIED]} waiting for a reply</span>
         </div>
         <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '20px', boxShadow: '4px 4px 0 var(--ink)', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Response rate</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Response rate</span>
+            <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', width: '30px', height: '30px', borderRadius: '9px', border: '2px solid var(--ink)', background: 'var(--s2)', color: '#fff' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg></span>
+          </div>
           <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{(responseRate * eased).toFixed(1)}%</span>
           <div style={{ height: '12px', borderRadius: '6px', background: '#DDE4FF', margin: '4px 0', overflow: 'hidden' }}>
             <div className="bar" style={{ height: '100%', width: `${Math.min(100, responseRate)}%`, background: 'var(--s2)', borderRadius: '6px' }}></div>
@@ -272,7 +279,10 @@ export function DashboardPage() {
           <span style={{ fontSize: '13.5px', color: 'var(--ink3)' }}>{replyCount} of {total} replied (any answer)</span>
         </div>
         <div style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '20px', boxShadow: '4px 4px 0 var(--ink)', padding: '18px 22px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Interview rate</span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+            <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ink2)' }}>Interview rate</span>
+            <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', width: '30px', height: '30px', borderRadius: '9px', border: '2px solid var(--ink)', background: 'var(--s3)', color: '#fff' }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="M9 16l2 2 4-4"></path></svg></span>
+          </div>
           <span className="jt-dash-stat-num" style={{ fontFamily: 'var(--display)', fontWeight: 800, fontSize: '56px', lineHeight: 1.05, letterSpacing: '-0.035em' }}>{(interviewRate * eased).toFixed(1)}%</span>
           <div style={{ height: '12px', borderRadius: '6px', background: '#DDE4FF', margin: '4px 0', overflow: 'hidden' }}>
             <div className="bar" style={{ height: '100%', width: `${Math.min(100, interviewRate)}%`, background: 'var(--s2)', borderRadius: '6px' }}></div>
