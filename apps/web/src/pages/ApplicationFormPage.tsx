@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { CompanyCombobox } from '../components/CompanyCombobox';
+import { SectionHeading } from '../components/SectionHeading';
 import { Spinner } from '../components/Spinner';
 import { SuggestionCombobox } from '../components/SuggestionCombobox';
 import { TagInput } from '../components/TagInput';
@@ -416,7 +417,14 @@ export function ApplicationFormPage() {
             ) : null}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <h2 style={headingStyle}>Company</h2>
+              <SectionHeading
+                tone="marker"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9v.01"></path><path d="M9 12v.01"></path><path d="M9 15v.01"></path><path d="M9 18v.01"></path></svg>
+                }
+              >
+                Company
+              </SectionHeading>
               <p style={{ margin: '0 0 8px', fontSize: '13.5px', lineHeight: 1.5, color: 'var(--ink2)' }}>
                 Start typing to filter. A name that does not exist yet can be created inline.
               </p>
@@ -441,7 +449,14 @@ export function ApplicationFormPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '28px', borderTop: '2px dashed var(--line)' }}>
-              <h2 style={headingStyle}>Role</h2>
+              <SectionHeading
+                tone="s1"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path></svg>
+                }
+              >
+                Role
+              </SectionHeading>
               <label style={fieldLabelStyle}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '14px', fontWeight: 700 }}>
                   <span>Role title</span>
@@ -501,7 +516,14 @@ export function ApplicationFormPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '28px', borderTop: '2px dashed var(--line)' }}>
-              <h2 style={headingStyle}>Details</h2>
+              <SectionHeading
+                tone="card"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>
+                }
+              >
+                Details
+              </SectionHeading>
               <div className="jt-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))', gap: '18px 20px' }}>
                 <label style={fieldLabelStyle}>
                   <span style={labelTextStyle}>Posting URL</span>
@@ -598,7 +620,14 @@ export function ApplicationFormPage() {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', paddingTop: '28px', borderTop: '2px dashed var(--line)' }}>
-              <h2 style={headingStyle}>Status &amp; tags</h2>
+              <SectionHeading
+                tone="marker"
+                icon={
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><path d="M7 7h.01"></path></svg>
+                }
+              >
+                Status &amp; tags
+              </SectionHeading>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <span style={labelTextStyle}>Initial status</span>
                 <div role="group" aria-label="Initial status" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
