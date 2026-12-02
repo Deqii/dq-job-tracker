@@ -31,13 +31,16 @@ body { margin: 0; background: #F3E9D6; }
 .auth-main { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 8px 24px 72px; }
 .auth-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
 .auth-sub { margin: 0; font-size: 16px; color: var(--ink2); }
-.auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--card); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+.auth-card { position: relative; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--card); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); }
+.auth-deco { position: absolute; width: 56px; height: 56px; border-radius: 14px; border: 2px solid var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; }
+.auth-side { display: flex; }
 .auth-in { flex: 1 1 auto; width: 100%; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; padding: 0; }
 @media (max-width: 599px) {
   .auth-head { padding: 24px 20px; }
   .auth-main { gap: 20px; padding: 0 16px 40px; }
   .auth-title { font-size: 30px; line-height: 1.05; }
   .auth-sub { font-size: 15px; }
+  .auth-side { display: none; }
   .auth-card { gap: 16px; padding: 24px 20px; box-shadow: 4px 4px 0 var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -74,6 +77,9 @@ body { margin: 0; background: #F3E9D6; }
       </div>
 
       <form class="auth-card" novalidate>
+          <span class="auth-deco" aria-hidden="true" style="right: 16px; top: -18px; transform: rotate(8deg);"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22L43 6 31 42 23 27z" style="fill: var(--marker);"></path><path d="M23 27L43 6"></path><path d="M23 27v11l6-8"></path></svg></span>
+          <span class="auth-deco auth-side" aria-hidden="true" style="left: -64px; top: 84px; transform: rotate(-9deg);"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4" style="fill: var(--s1);"></rect><path d="M6 15l18 13 18-13"></path></svg></span>
+          <span class="auth-deco auth-side" aria-hidden="true" style="right: -64px; bottom: 72px; transform: rotate(11deg);"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" style="fill: var(--marker);"></path></svg></span>
         <label style="display: flex; flex-direction: column; gap: 8px;">
           <span style="font-weight: 700; font-size: 14px;">Email</span>
           <div class="field" style="display: flex; align-items: center; height: 52px; padding: 0 16px; background: var(--card); border: 2px solid var(--ink); border-radius: 16px;">

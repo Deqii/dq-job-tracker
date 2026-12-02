@@ -98,12 +98,12 @@ Set it on the page wrapper, e.g. `<div className="ed" style={{ "--sticker-base":
 
 ## JS-driven motion (found in the mockup scripts, verbatim lines)
 
-- `B-Dashboard.dc.html:339  const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;`
-- `B-Dashboard.dc.html:342  const dur = 1000;`
-- `B-Dashboard.dc.html:346  if (p < 1) { this._raf = requestAnimationFrame(tick); }`
-- `B-Dashboard.dc.html:348  this._raf = requestAnimationFrame(tick);`
-- `B-Dashboard.dc.html:351  if (this._raf) { cancelAnimationFrame(this._raf); }`
-- `B-Dashboard.dc.html:356  const e = 1 - Math.pow(1 - p, 3);`
+- `B-Dashboard.dc.html:340  const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;`
+- `B-Dashboard.dc.html:343  const dur = 1000;`
+- `B-Dashboard.dc.html:347  if (p < 1) { this._raf = requestAnimationFrame(tick); }`
+- `B-Dashboard.dc.html:349  this._raf = requestAnimationFrame(tick);`
+- `B-Dashboard.dc.html:352  if (this._raf) { cancelAnimationFrame(this._raf); }`
+- `B-Dashboard.dc.html:357  const e = 1 - Math.pow(1 - p, 3);`
 
 ## Reduced motion
 

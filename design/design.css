@@ -84,7 +84,9 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
 .auth-main { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 8px 24px 72px; } /* B-Login B-Register */
 .auth-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; } /* B-Login B-Register */
 .auth-sub { margin: 0; font-size: 16px; color: var(--ink2); } /* B-Login B-Register */
-.auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--card); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); } /* B-Login B-Register */
+.auth-card { position: relative; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--card); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); } /* B-Login B-Register */
+.auth-deco { position: absolute; width: 56px; height: 56px; border-radius: 14px; border: 2px solid var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center; } /* B-Login B-Register */
+.auth-side { display: flex; } /* B-Login B-Register */
 .auth-in { flex: 1 1 auto; width: 100%; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; padding: 0; } /* B-Login B-Register */
 
 /* The one responsive breakpoint: only the login and register pages (.auth-* classes) have a phone layout. */
@@ -93,6 +95,7 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
   .auth-main { gap: 20px; padding: 0 16px 40px; } /* B-Login B-Register */
   .auth-title { font-size: 30px; line-height: 1.05; } /* B-Login B-Register */
   .auth-sub { font-size: 15px; } /* B-Login B-Register */
+  .auth-side { display: none; } /* B-Login B-Register */
   .auth-card { gap: 16px; padding: 24px 20px; box-shadow: 4px 4px 0 var(--ink); } /* B-Login B-Register */
 }
 
