@@ -108,7 +108,8 @@ body { margin: 0; background: #F3E9D6; }
       </a>
     </header>
 
-    <section style="margin-top: 4px; background: var(--marker); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 6px 6px 0 var(--ink); padding: 34px 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px;">
+    <section style="position: relative; margin-top: 4px; background: var(--marker); border: 2px solid var(--ink); border-radius: 28px; box-shadow: 6px 6px 0 var(--ink); padding: 34px 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px;">
+      <span aria-hidden="true" style="position: absolute; left: 36px; top: 22px; transform: rotate(-7deg); width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--ink); background: var(--card); box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; justify-content: center;"><svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22L43 6 31 42 23 27z" style="fill: var(--marker);"></path><path d="M23 27L43 6"></path><path d="M23 27v11l6-8"></path></svg></span>
       <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
         <h1 style="margin: 0; font-family: var(--display); font-weight: 800; font-size: 60px; line-height: 1; letter-spacing: -0.035em; text-wrap: balance;">Good afternoon, Tio.</h1>
         <p style="margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink2); max-width: 40ch; text-wrap: pretty;">11 applications are waiting on a follow-up. 2 are in progress: 1 assessment, 1 interview.</p>
@@ -148,12 +149,12 @@ body { margin: 0; background: #F3E9D6; }
 
     <section aria-label="Key numbers" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px;">
       <div style="background: var(--card); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 14px; font-weight: 600; color: var(--ink2);">Applications sent</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;"><span style="font-size: 14px; font-weight: 600; color: var(--ink2);">Applications sent</span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); background: var(--s1); color: #fff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span></div>
         <span style="font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1.05; letter-spacing: -0.035em;">{{kTotal}}</span>
         <span style="font-size: 13.5px; color: var(--ink3);">19 waiting for a reply</span>
       </div>
       <div style="background: var(--card); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 14px; font-weight: 600; color: var(--ink2);">Response rate</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;"><span style="font-size: 14px; font-weight: 600; color: var(--ink2);">Response rate</span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); background: var(--s2); color: #fff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg></span></div>
         <span style="font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1.05; letter-spacing: -0.035em;">{{kReply}}</span>
         <div style="height: 12px; border-radius: 6px; background: #DDE4FF; margin: 4px 0; overflow: hidden;">
           <div class="bar" style="height: 100%; width: 13.6%; background: var(--s2); border-radius: 6px;"></div>
@@ -161,7 +162,7 @@ body { margin: 0; background: #F3E9D6; }
         <span style="font-size: 13.5px; color: var(--ink3);">3 of 22 replied (any answer)</span>
       </div>
       <div style="background: var(--card); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 4px 4px 0 var(--ink); padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 4px;">
-        <span style="font-size: 14px; font-weight: 600; color: var(--ink2);">Interview rate</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;"><span style="font-size: 14px; font-weight: 600; color: var(--ink2);">Interview rate</span><span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); background: var(--s3); color: #fff;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="M9 16l2 2 4-4"></path></svg></span></div>
         <span style="font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 1.05; letter-spacing: -0.035em;">{{kInterview}}</span>
         <div style="height: 12px; border-radius: 6px; background: #DDE4FF; margin: 4px 0; overflow: hidden;">
           <div class="bar" style="height: 100%; width: 4.5%; background: var(--s2); border-radius: 6px;"></div>

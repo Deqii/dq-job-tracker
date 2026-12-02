@@ -1,7 +1,7 @@
 Pages parsed (6): B-Dashboard, B-Applications, B-Detail, B-Form, B-Login, B-Register
 
-Mobile overrides (@media (max-width: 599px)): 5 (.auth-head, .auth-main, .auth-title, .auth-sub, .auth-card)
-Rules merged: 76   keyframes: 11   reduced-motion groups: 2
+Mobile overrides (@media (max-width: 599px)): 6 (.auth-head, .auth-main, .auth-title, .auth-sub, .auth-side, .auth-card)
+Rules merged: 78   keyframes: 11   reduced-motion groups: 2
 Resolved by design (RESOLUTIONS / KEYFRAME_SPLIT / auto-merge):
   - selector variant merged: ".stg:hover" (B-Form) -> ".stg:hover:not(:disabled)" (declarations identical; the guard only prevents hover/press on disabled buttons)
   - selector variant merged: ".stg:active" (B-Form) -> ".stg:active:not(:disabled)" (declarations identical; the guard only prevents hover/press on disabled buttons)
