@@ -42,9 +42,23 @@ function makeApplication(
     currentStatus: status,
     appliedAt: `2026-10-${String(day).padStart(2, '0')}T00:00:00.000Z`,
     createdAt: `2026-10-${String(day).padStart(2, '0')}T10:00:00.000Z`,
-    company: { id: `co-${id}`, name: `Company ${id}`, website: null, industry: null, notes: null, createdAt: '2026-09-01T00:00:00.000Z' },
+    company: {
+      id: `co-${id}`,
+      name: `Company ${id}`,
+      website: null,
+      industry: null,
+      notes: null,
+      createdAt: '2026-09-01T00:00:00.000Z',
+    },
     tags: [{ id: `tag-${tag}`, name: tag }],
-    statusHistory: [{ id: `hist-${id}`, status, note: null, changedAt: `2026-10-${String(day).padStart(2, '0')}T10:00:00.000Z` }],
+    statusHistory: [
+      {
+        id: `hist-${id}`,
+        status,
+        note: null,
+        changedAt: `2026-10-${String(day).padStart(2, '0')}T10:00:00.000Z`,
+      },
+    ],
   };
 }
 
@@ -138,6 +152,51 @@ describe('Applications list', () => {
     expect(await screen.findByRole('link', { name: /Architect/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Tester/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Show .* more/i })).not.toBeInTheDocument();
+  });
+
+  it('toggles between board and table and renders a linked row per application', async () => {
+    mockApi();
+    const user = userEvent.setup();
+    renderList();
+
+    await screen.findByRole('link', { name: /Engineer/ });
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /^Table$/i }));
+
+    const table = await screen.findByRole('table');
+    expect(table).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Role/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Company/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Location/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Status/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Applied/i })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: /Tags/i })).toBeInTheDocument();
+
+    expect(screen.getAllByRole('row')).toHaveLength(applications.length + 1);
+    expect(screen.getByRole('link', { name: /Interviewer/ })).toHaveAttribute(
+      'href',
+      '/applications/app-8',
+    );
+    expect(screen.getByRole('link', { name: /Architect/ })).toHaveAttribute(
+      'href',
+      '/applications/app-6',
+    );
+
+    await user.click(screen.getByRole('button', { name: /^Board$/i }));
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /Engineer/ })).toBeInTheDocument();
+  });
+
+  it('shows the empty state when the table has no matching applications', async () => {
+    mockApi((url) => (url === '/api/applications' ? [] : undefined));
+    const user = userEvent.setup();
+    renderList();
+
+    await user.click(screen.getByRole('button', { name: /^Table$/i }));
+
+    expect(await screen.findByText(/No applications to show/i)).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
   });
 
   it('sends the debounced search query and shows only matching cards', async () => {

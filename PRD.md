@@ -20,6 +20,7 @@ The tool is scoped for single-user personal use — there are no social, sharing
 - Users must be able to attach free-form notes to an application (e.g., interviewer names, prep notes).
 - Users must be able to tag applications with custom labels (e.g., "referral," "remote," "priority").
 - Users must be able to search and filter applications by company, status, tag, or date range.
+- Users must be able to switch the applications list between a Board view and a Table view without changing the active search or filters.
 - Users must be able to view a dashboard summarizing application counts by status and overall response rate.
 - Users must be able to export their application data — the full collection or a filtered subset — to an Excel (.xlsx) file.
 
@@ -53,6 +54,7 @@ The tool is scoped for single-user personal use — there are no social, sharing
 | Tag editing            | Add/remove tags on the application detail page                                      |
 | Inline status change   | Change an application's status from the list badge without opening it               |
 | Search & filter        | Filter by company, status, tag, or date range                                       |
+| List views             | Switch the applications list between a Board and a Table view; both show the same filtered set. The table lists Role, Company, Location, Status, Applied date, and Tags, and every row opens the application detail. |
 | Company search         | Filter the companies list by name                                                   |
 | Dashboard summary      | Counts per status and response-rate stats                                           |
 | Dashboard by-tag stats | Per-tag totals and responded counts on the dashboard                                |
@@ -66,7 +68,7 @@ The tool is scoped for single-user personal use — there are no social, sharing
 3. **Log a new application** — user adds (or selects an existing) company, then creates an application: role title, full job description pasted in, posting URL, location, salary range, and initial status ("Applied"). Role title and location are select-or-new fields: as the user types, they suggest values already used on previous applications (from `/api/applications/distinct-values`) while still accepting any new text.
 4. **Update status** — as the process moves forward, the user updates the application's status (from the detail page or directly from the status badge in the applications list); each change is appended to that application's status-history log.
 5. **Add notes & tags** — user attaches prep notes, interviewer names, or labels like "referral" as the process continues; both notes and tags are editable on the application detail page.
-6. **Search past applications** — user filters by company, status, or tag to revisit a previous job description or check where things stand; the companies list can also be searched by name.
+6. **Search past applications** — user filters by company, status, or tag to revisit a previous job description or check where things stand, and can switch between the Board and Table views; both views show the same filtered set. The companies list can also be searched by name.
 7. **Review dashboard** — user checks aggregate stats (e.g., 40 applied, 6 in interview, response rate).
 8. **Export data** — user exports the full list, or whatever is currently filtered (e.g., just "Interview" status), to an Excel file for offline backup or sharing.
 
