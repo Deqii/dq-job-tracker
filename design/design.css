@@ -20,8 +20,8 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
 .ed input:focus-visible { outline: none; } /* B-Dashboard B-Applications */
 .field { transition: box-shadow .15s ease, background-color .15s ease; } /* all pages */
 .field:focus-within { box-shadow: 4px 4px 0 var(--ink); } /* all pages */
-.nav-b { transition: background-color .15s ease, border-color .15s ease; } /* B-Dashboard B-Applications B-Detail B-Form */
-.nav-b:hover { background: var(--card) !important; border-color: var(--ink) !important; color: var(--ink) !important; } /* B-Dashboard B-Applications B-Detail B-Form */
+.nav-b { transition: background-color .15s ease, border-color .15s ease; } /* B-Dashboard B-Applications B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.nav-b:hover { background: var(--card) !important; border-color: var(--ink) !important; color: var(--ink) !important; } /* B-Dashboard B-Applications B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
 .hard { transition: transform .15s ease, box-shadow .15s ease; } /* all pages */
 .hard:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--sh, var(--ink)) !important; } /* all pages */
 .hard:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sh, var(--ink)) !important; } /* all pages */
@@ -29,10 +29,10 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
 .btn-fu:hover { transform: translate(-1px, -1px); } /* B-Dashboard */
 .btn-fu:active { transform: translate(1px, 1px); } /* B-Dashboard */
 .dim-t { transition: opacity .25s ease; } /* B-Dashboard */
-.lnk { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color .15s ease; } /* B-Dashboard B-Applications B-Detail B-Login B-Register */
-.lnk:hover { background: var(--marker); } /* B-Dashboard B-Applications B-Detail B-Login B-Register */
+.lnk { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color .15s ease; } /* B-Dashboard B-Applications B-Detail B-Login B-Register B-Companies */
+.lnk:hover { background: var(--marker); } /* B-Dashboard B-Applications B-Detail B-Login B-Register B-Companies */
 .stamp { transform: rotate(var(--r, 0deg)); animation: pop .55s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--i) * 28ms + 150ms); } /* B-Dashboard */
-.sticker { transform: rotate(var(--r, 0deg)); animation: pop .55s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--d, 0ms) + var(--sticker-base, 300ms)); } /* B-Dashboard B-Applications B-Detail B-Form */
+.sticker { transform: rotate(var(--r, 0deg)); animation: pop .55s cubic-bezier(.2,.9,.3,1.2) backwards; animation-delay: calc(var(--d, 0ms) + var(--sticker-base, 300ms)); } /* B-Dashboard B-Applications B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
 .bar { transform-origin: left center; animation: grow-x .8s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: var(--d, 0ms); } /* B-Dashboard */
 .fade { animation: fade-in .4s ease-out backwards; animation-delay: calc(var(--d, 0ms) + 500ms); } /* B-Dashboard */
 .live { position: relative; } /* B-Dashboard B-Applications B-Detail */
@@ -40,25 +40,25 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
 .chip-b { transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease, color .2s ease; } /* B-Applications */
 .chip-b:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); } /* B-Applications */
 .chip-b:active { transform: translate(1px, 1px); box-shadow: none; } /* B-Applications */
-.card-b { transition: opacity .25s ease, scale .25s ease, transform .15s ease, box-shadow .15s ease; } /* B-Applications */
-.card-b:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink) !important; } /* B-Applications */
+.card-b { transition: opacity .25s ease, scale .25s ease, transform .15s ease, box-shadow .15s ease; } /* B-Applications B-Companies B-CompanyDetail */
+.card-b:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink) !important; } /* B-Applications B-Companies B-CompanyDetail */
 .more-b { transition: background-color .15s ease, transform .15s ease, box-shadow .15s ease; } /* B-Applications */
 .more-b:hover { background: var(--marker) !important; transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); } /* B-Applications */
 .more-b:active { transform: translate(1px, 1px); box-shadow: none; } /* B-Applications */
 .plus { transition: transform .25s ease; } /* B-Applications */
 .more-b:hover .plus { transform: rotate(90deg); } /* B-Applications */
 .trophy { transform-origin: 50% 90%; } /* B-Applications */
-.card-in { animation: drop-in-card .5s cubic-bezier(.2,.9,.3,1.1) backwards; animation-delay: calc(var(--i) * 60ms + 150ms); } /* B-Applications */
+.card-in { animation: drop-in-card .5s cubic-bezier(.2,.9,.3,1.1) backwards; animation-delay: calc(var(--i) * 60ms + 150ms); } /* B-Applications B-Companies */
 .trophy-box:hover .trophy { animation: wiggle .7s ease-in-out; } /* B-Applications */
-.ed button:disabled { cursor: default; } /* B-Detail B-Form B-Login B-Register */
-.ed input, .ed textarea { font: inherit; color: inherit; } /* B-Detail B-Form B-Login B-Register */
-.ed input::placeholder, .ed textarea::placeholder { color: var(--ink3); opacity: 1; } /* B-Detail B-Form B-Login B-Register */
-.ed input:focus-visible, .ed textarea:focus-visible { outline: none; } /* B-Detail B-Form B-Login B-Register */
+.ed button:disabled { cursor: default; } /* B-Detail B-Form B-Login B-Register B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.ed input, .ed textarea { font: inherit; color: inherit; } /* B-Detail B-Form B-Login B-Register B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.ed input::placeholder, .ed textarea::placeholder { color: var(--ink3); opacity: 1; } /* B-Detail B-Form B-Login B-Register B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.ed input:focus-visible, .ed textarea:focus-visible { outline: none; } /* B-Detail B-Form B-Login B-Register B-Companies B-CompanyDetail B-CompanyForm B-Tags */
 .tagfield:focus-within { border-style: solid !important; background: var(--card) !important; } /* B-Detail B-Form */
-.back { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; } /* B-Detail B-Form */
-.back:hover { background: var(--marker) !important; transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); } /* B-Detail B-Form */
-.arr { transition: transform .2s ease; } /* B-Detail B-Form */
-.back:hover .arr { transform: translateX(-4px); } /* B-Detail B-Form */
+.back { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; } /* B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.back:hover { background: var(--marker) !important; transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); } /* B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.arr { transition: transform .2s ease; } /* B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
+.back:hover .arr { transform: translateX(-4px); } /* B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
 .stg { transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease, color .2s ease; } /* B-Detail B-Form */
 .stg:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); } /* B-Detail B-Form */
 .stg:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: none; } /* B-Detail B-Form */
@@ -100,7 +100,7 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
 }
 
 /* Keyframes */
-@keyframes pop { /* B-Dashboard B-Applications B-Detail B-Form */
+@keyframes pop { /* B-Dashboard B-Applications B-Detail B-Form B-Companies B-CompanyDetail B-CompanyForm B-Tags */
   0% { opacity: 0; transform: scale(.3) rotate(calc(var(--r, 0deg) - 25deg)); }
   60% { opacity: 1; transform: scale(1.14) rotate(calc(var(--r, 0deg) + 4deg)); }
   100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); }
@@ -117,7 +117,7 @@ body { margin: 0; background: #F3E9D6; } /* all pages */
   0% { transform: scale(1); opacity: .6; }
   80%, 100% { transform: scale(3); opacity: 0; }
 }
-@keyframes drop-in-card { /* B-Applications */
+@keyframes drop-in-card { /* B-Applications B-Companies */
   from { opacity: 0; transform: translateY(-14px) rotate(-1.5deg); }
   to { opacity: 1; transform: none; }
 }
