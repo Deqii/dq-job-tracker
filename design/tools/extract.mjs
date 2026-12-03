@@ -134,7 +134,7 @@ const notes = [];                   // human readable resolution notes
 // Page-specific facts that must be preserved when pages are merged (see RESOLUTIONS).
 const KEYFRAME_SPLIT = {
   'drop-in': {
-    byPage: { 'B-Applications': 'drop-in-card', 'B-Detail': 'drop-in-row', 'B-Form': 'drop-in-menu' },
+    byPage: { 'B-Applications': 'drop-in-card', 'B-Companies': 'drop-in-card', 'B-Detail': 'drop-in-row', 'B-Form': 'drop-in-menu' },
     classes: { '.card-in': 'drop-in-card', '.hist-in': 'drop-in-row', '.menu-in': 'drop-in-menu' },
     why: 'three different slide distances (14px + 1.5deg tilt on cards, 12px on history rows, 10px on menus)',
   },
