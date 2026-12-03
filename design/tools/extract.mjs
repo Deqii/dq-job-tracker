@@ -280,7 +280,7 @@ for (const [name, variants] of kfMap.entries()) {
   if (vs.length > 1) { fail(`@keyframes ${name} differs between pages: ${vs.map((v) => v.pages.join('+')).join(' vs ')}`); continue; }
   keyframes.push({ name, frames: vs[0].frames, pages: vs[0].pages });
 }
-for (const [orig, cfg] of Object.entries(KEYFRAME_SPLIT)) notes.push(`@keyframes ${orig} split into ${Object.values(cfg.byPage).join(', ')}: ${cfg.why}`);
+for (const [orig, cfg] of Object.entries(KEYFRAME_SPLIT)) notes.push(`@keyframes ${orig} split into ${[...new Set(Object.values(cfg.byPage))].join(', ')}: ${cfg.why}`);
 
 // ------------------------------------------------------------------ values really used (inline styles, CSS, scripts, svg attributes)
 const COLOR_RE = /#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|rgba?\([^)]*\)/g;
