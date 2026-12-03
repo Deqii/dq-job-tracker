@@ -3,7 +3,7 @@
 The mockups are the source of truth. If this file disagrees with a mockup, the mockup wins: stop and tell the maintainer.
 
 ## Source files
-- `design/mockups/B-Dashboard.dc.html`, `design/mockups/B-Applications.dc.html`, `design/mockups/B-Detail.dc.html`, `design/mockups/B-Form.dc.html`, `design/mockups/B-Login.dc.html`, `design/mockups/B-Register.dc.html`: layout, copy and states, exported from the design canvas. Never edit.
+- `design/mockups/B-Dashboard.dc.html`, `design/mockups/B-Applications.dc.html`, `design/mockups/B-Detail.dc.html`, `design/mockups/B-Form.dc.html`, `design/mockups/B-Login.dc.html`, `design/mockups/B-Register.dc.html`, `design/mockups/B-Companies.dc.html`, `design/mockups/B-CompanyDetail.dc.html`, `design/mockups/B-CompanyForm.dc.html`, `design/mockups/B-Tags.dc.html`: layout, copy and states, exported from the design canvas. Never edit.
 - `design/design.css`, `design/tokens.json`, `design/motion-table.md`: generated from the mockups by `design/tools/extract.mjs`. Never edit by hand. Read `design/design.css` before writing any style.
 
 ## The look
@@ -25,7 +25,7 @@ Forbidden even if it looks better: gradients, blurred or inset shadows, transluc
 - `{{a.b}}` is a value from app data, `<sc-for list="{{rows}}" as="row">` a loop, `<sc-if value="{{x}}">` a conditional, `onClick="{{fn}}"` a handler. `class` becomes `className`.
 - The root element `.ed` is the page wrapper. Set `--sticker-base` on it to the page's value in `design/motion-table.md`.
 - Per-element variables: `--d` delay, `--i` index, `--r` rotation, `--sh` shadow color, `--ping` ping color.
-- The mockups are drawn at 1440px wide with flex-wrap. The only other breakpoint is `@media (max-width: 599px)`: it now covers the app shell, Dashboard, Applications, Detail and Form as well as the login and register pages. The auth rules style `.auth-*` classes in design.css; the app-page rules live in `apps/web/src/styles/responsive.css`. Do not invent other breakpoints.
+- The mockups are drawn at 1440px wide with flex-wrap. The only other breakpoint is `@media (max-width: 599px)`: it now covers the app shell, Dashboard, Applications, Detail, Form, Companies, CompanyDetail, CompanyForm and Tags as well as the login and register pages. The auth rules style `.auth-*` classes in design.css; the app-page rules live in `apps/web/src/styles/responsive.css`. Do not invent other breakpoints.
 
 ## Mockup versus current app
 Styling only: everything not listed here.
