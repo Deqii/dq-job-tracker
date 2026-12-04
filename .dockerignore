@@ -1,0 +1,21 @@
+node_modules
+**/node_modules
+dist
+**/dist
+coverage
+**/coverage
+.tmp
+.superpowers
+.opencode
+test
+docs
+.git
+*.log
+*.tsbuildinfo
+
+# Dev-only design tooling. Keep design/design.css (imported by apps/web).
+design/mockups
+design/reference
+design/tools
+design/fixtures
+design/verify.config.json

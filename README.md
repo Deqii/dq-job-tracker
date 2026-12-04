@@ -142,6 +142,20 @@ Run from the repo root unless noted. Root scripts fan out to the workspaces.
 
 Run `npm run test` from the root, or `npm run test -w apps/web` / `npm run test -w apps/api` for one workspace. The web suite (Vitest + Testing Library in jsdom) covers components, the application form, detail and list, companies search, dashboard follow-ups and tag stats, accessibility, and query-string utils; the API suite covers the application and dashboard services, Zod schemas, and HTTP routes via Supertest.
 
+## Deploy artifacts
+
+Deployment builds two independent outputs, and only a small part of the repo is needed to produce them:
+
+- **Frontend** — `npm run build:web` emits static files to `apps/web/dist/`. The build imports `design/design.css` directly (from `apps/web/src/main.tsx`), so that one file must be present at build time. The rest of `design/` (mockups, reference PNGs, fixtures, tools) is dev-only.
+- **API** — `npm run build:api` compiles TypeScript to `apps/api/dist/`; `apps/api/prisma/migrations/` is needed for `prisma migrate deploy`.
+
+Everything else is local tooling and does not need to ship:
+
+- `test/`, `docs/`, `design/{mockups,reference,tools,fixtures}`, `.tmp/`, `.superpowers/`, and `.opencode/` — dev-only.
+- `.superpowers/` only holds session output from the subagent workflow. The superpowers **skills** live in `~/.cache/opencode/packages/...`, so removing this folder does not affect skill usage during development.
+
+A root [`.dockerignore`](./.dockerignore) already excludes these heavy, dev-only paths from Docker build context. For other platforms (Vercel, Netlify, etc.) create an equivalent ignore file with the same entries; never exclude `design/design.css`.
+
 ## Backups and data safety
 
 - The Applications page has an **Export .xlsx** button that downloads the current (possibly filtered) set of applications as an Excel file.
