@@ -59,6 +59,14 @@ export function CompanyListPage() {
         <div className="jt-companies-titlebar" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px 24px' }}>
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 18px' }}>
+              <span aria-hidden="true" style={{ width: '56px', height: '56px', transform: 'rotate(-6deg)', borderRadius: '14px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
+                <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="9" y="6" width="22" height="36" rx="2" style={{ fill: 'var(--s1)' }} />
+                  <path d="M31 18h8a2 2 0 0 1 2 2v22H31" style={{ fill: 'var(--marker)' }} />
+                  <path d="M15 14h4M21 14h4M15 22h4M21 22h4M15 30h4M21 30h4" />
+                  <path d="M16 42v-6h8v6" />
+                </svg>
+              </span>
               <h1 className="jt-companies-h1" style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 800, fontSize: '48px', lineHeight: 1, letterSpacing: '-0.035em' }}>Companies</h1>
               <span className="sticker" style={{ '--r': '-5deg', '--d': '0ms', padding: '5px 14px', border: '2px solid var(--ink)', borderRadius: '999px', background: 'var(--marker)', boxShadow: '3px 3px 0 var(--ink)', fontSize: '14px', fontWeight: 800, whiteSpace: 'nowrap' } as CSSProperties}>{companies.length} total</span>
             </div>
@@ -137,17 +145,22 @@ export function CompanyListPage() {
         <ul className="jt-companies-grid" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '20px' }}>
           {filtered.map((company, index) => {
             const count = company.applicationCount ?? 0;
+            const initial = company.name.trim().charAt(0).toUpperCase();
+            const avatarBg = ['var(--s1)', 'var(--card)', 'var(--marker)'][index % 3];
             return (
               <li key={company.id} style={{ minWidth: 0 }}>
                 <article className="card-b card-in" style={{ ...cardSurface, height: '100%', '--i': index } as CSSProperties}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
-                    <div style={{ minWidth: 0 }}>
-                      <h3 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '18px', letterSpacing: '-0.015em', lineHeight: 1.2 }}>
-                        <Link className="lnk" to={`/companies/${company.id}`} style={{ overflowWrap: 'anywhere' }}>{company.name}</Link>
-                      </h3>
-                      {company.industry ? (
-                        <span style={{ display: 'inline-flex', marginTop: '8px', padding: '3px 11px', border: '1.5px solid var(--ink)', borderRadius: '999px', fontSize: '12.5px', fontWeight: 600 }}>{company.industry}</span>
-                      ) : null}
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', minWidth: 0 }}>
+                      <span aria-hidden="true" style={{ flex: '0 0 auto', width: '40px', height: '40px', borderRadius: '11px', border: '2px solid var(--ink)', background: avatarBg, color: 'var(--ink)', boxShadow: '1px 1px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--display)', fontWeight: 800, fontSize: '18px' }}>{initial}</span>
+                      <div style={{ minWidth: 0 }}>
+                        <h3 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '18px', letterSpacing: '-0.015em', lineHeight: 1.2 }}>
+                          <Link className="lnk" to={`/companies/${company.id}`} style={{ overflowWrap: 'anywhere' }}>{company.name}</Link>
+                        </h3>
+                        {company.industry ? (
+                          <span style={{ display: 'inline-flex', marginTop: '8px', padding: '3px 11px', border: '1.5px solid var(--ink)', borderRadius: '999px', fontSize: '12.5px', fontWeight: 600 }}>{company.industry}</span>
+                        ) : null}
+                      </div>
                     </div>
                     <span style={{ flex: '0 0 auto', padding: '3px 11px', border: '1.5px solid var(--ink)', borderRadius: '999px', background: 'var(--paper)', fontSize: '12.5px', fontWeight: 700, whiteSpace: 'nowrap' }}>{count} {count === 1 ? 'application' : 'applications'}</span>
                   </div>
@@ -167,7 +180,7 @@ export function CompanyListPage() {
                       <Link className="hard" to={`/companies/${company.id}/edit`} aria-label={`Edit ${company.name}`} title="Edit company" style={iconButtonStyle}>
                         <IconEdit className="h-4 w-4" />
                       </Link>
-                      <button type="button" className="hard" onClick={() => setPendingDelete(company.id)} aria-label={`Delete ${company.name}`} title="Delete company" style={{ ...iconButtonStyle, '--sh': 'var(--crit)', color: 'var(--crit)', borderColor: 'var(--crit)', boxShadow: '1px 1px 0 var(--crit)' } as CSSProperties}>
+                      <button type="button" className="hard" onClick={() => setPendingDelete(company.id)} aria-label={`Delete ${company.name}`} title="Delete company" style={{ ...iconButtonStyle, '--sh': 'var(--crit)', color: 'var(--crit)', borderColor: 'var(--crit)', boxShadow: '1px 1px 0 var(--ink)' } as CSSProperties}>
                         <IconTrash className="h-4 w-4" />
                       </button>
                     </div>
