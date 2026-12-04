@@ -127,11 +127,9 @@ export function Layout() {
   const total = dashboard?.total ?? 0;
   const isDashboard = location.pathname === '/dashboard' || location.pathname === '/dashboard/';
   const name = displayName(user?.email, true);
-  const stickerBase = isDashboard
-    ? '500ms'
-    : location.pathname.startsWith('/applications/')
-      ? '300ms'
-      : '400ms';
+  const isApplicationsList =
+    location.pathname === '/applications' || location.pathname === '/applications/';
+  const stickerBase = isDashboard ? '500ms' : isApplicationsList ? '400ms' : '300ms';
 
   const handleLogout = () => {
     logout();

@@ -108,7 +108,15 @@ export function CompanyDetailPage() {
         </Link>
       </header>
 
-      <section className="jt-companies-detail-hero" style={{ background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '28px 32px 30px' }}>
+      <section className="jt-companies-detail-hero" style={{ position: 'relative', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '28px 32px 30px' }}>
+        <span aria-hidden="true" style={{ position: 'absolute', width: '48px', height: '48px', right: '28px', top: '-30px', transform: 'rotate(8deg)', borderRadius: '14px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="9" y="6" width="22" height="36" rx="2" style={{ fill: 'var(--s1)' }} />
+            <path d="M31 18h8a2 2 0 0 1 2 2v22H31" style={{ fill: 'var(--marker)' }} />
+            <path d="M15 14h4M21 14h4M15 22h4M21 22h4M15 30h4M21 30h4" />
+            <path d="M16 42v-6h8v6" />
+          </svg>
+        </span>
         <div className="jt-companies-detail-head" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px 24px' }}>
           <div style={{ flex: '1 1 420px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px 18px' }}>
@@ -145,7 +153,15 @@ export function CompanyDetailPage() {
 
       <section style={{ marginTop: '28px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px 16px', marginBottom: '16px' }}>
-          <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1 }}>Applications</h2>
+          <h2 style={{ margin: 0, fontFamily: 'var(--display)', fontWeight: 700, fontSize: '22px', letterSpacing: '-0.02em', lineHeight: 1.1, display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span aria-hidden="true" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', width: '30px', height: '30px', borderRadius: '9px', border: '2px solid var(--ink)', background: 'var(--s1)', color: '#fff' }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg>
+            </span>
+            Applications
+          </h2>
           <Link className="hard" to="/applications/new" state={{ companyId: company.id }} style={primaryButton}>
             <IconPlus className="h-4 w-4" />
             <span>Add application</span>

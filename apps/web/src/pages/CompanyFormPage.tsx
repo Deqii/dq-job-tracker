@@ -142,8 +142,16 @@ export function CompanyFormPage() {
         onSubmit={(event) => void handleSubmit(event)}
         noValidate
         className="jt-companies-form-card"
-        style={{ marginTop: '28px', maxWidth: '720px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '30px 32px 34px', display: 'flex', flexDirection: 'column', gap: '24px' }}
+        style={{ position: 'relative', marginTop: '28px', maxWidth: '720px', background: 'var(--card)', border: '2px solid var(--ink)', borderRadius: '28px', boxShadow: '6px 6px 0 var(--ink)', padding: '30px 32px 34px', display: 'flex', flexDirection: 'column', gap: '24px' }}
       >
+        <span aria-hidden="true" style={{ position: 'absolute', width: '48px', height: '48px', right: '28px', top: '-26px', transform: 'rotate(8deg)', borderRadius: '14px', border: '2px solid var(--ink)', background: 'var(--card)', boxShadow: '3px 3px 0 var(--ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto' }}>
+          <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="#1D1A16" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="9" y="6" width="22" height="36" rx="2" style={{ fill: 'var(--s1)' }} />
+            <path d="M31 18h8a2 2 0 0 1 2 2v22H31" style={{ fill: 'var(--marker)' }} />
+            <path d="M15 14h4M21 14h4M15 22h4M21 22h4M15 30h4M21 30h4" />
+            <path d="M16 42v-6h8v6" />
+          </svg>
+        </span>
         <label style={fieldLabelStyle}>
           <span style={labelTextStyle}>Company name <span style={{ color: 'var(--crit)' }}>*</span></span>
           <span className="field" style={fieldBoxStyle}>
